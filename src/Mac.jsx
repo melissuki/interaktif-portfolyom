@@ -15,7 +15,7 @@ const T = (tr, en, es) => ({ tr, en, es });
 const ERR = {
   offline: T('Yönetim paneli bu adreste çalışmıyor.', 'The admin panel is not running at this address.', 'El panel no está activo en esta dirección.'),
   wrong: T('Kullanıcı adı ya da şifre yanlış.', 'Wrong username or password.', 'Usuario o contraseña incorrectos.'),
-  wait: T('Çok fazla deneme oldu. Bir dakika bekle.', 'Too many tries. Wait a minute.', 'Demasiados intentos. Espera un minuto.'),
+  wait: T('Çok fazla deneme oldu. Biraz bekleyip yeniden dene.', 'Too many tries. Wait a while and try again.', 'Demasiados intentos. Espera un poco y vuelve a probar.'),
   weak: T('Kullanıcı adı en az 3 harf ve boşluksuz, şifre en az 10 karakter olmalı.', 'The username needs 3+ characters without spaces, the password 10+.', 'Usuario de 3+ caracteres sin espacios y contraseña de 10+.'),
   match: T('İki şifre aynı değil.', 'The passwords do not match.', 'Las contraseñas no coinciden.'),
   login: T('Oturumun süresi doldu. Yeniden gir, yazdıkların duruyor.', 'Your session expired. Sign in again, your edits are kept.', 'La sesión caducó. Entra de nuevo, tus cambios siguen aquí.'),

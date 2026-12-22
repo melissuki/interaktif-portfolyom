@@ -13,6 +13,7 @@ export async function handleNotes(req, { notes, creds, ip = '?' }) {
   if (req.method !== 'POST') return json(405, { error: 'method' });
   if (!okOrigin(req)) return json(403, { error: 'origin' });
   let b; try { b = await req.json(); } catch { return json(400, { error: 'json' }); }
+  if (!b || typeof b !== 'object') return json(400, { error: 'json' });
   if (act === 'add') {
     if (b.site) return json(200, {}); // yalnızca robotların doldurduğu gizli alan
     const text = line(b.text, 280), name = line(b.name, 40).replace(/\n/g, ' ');
@@ -44,6 +45,6 @@ export function redis(url, token, fetcher = fetch) {
     all: async () => (await run('HVALS', 'lokum:notlar')).map((s) => JSON.parse(s)), count: () => run('HLEN', 'lokum:notlar'),
     put: (n) => run('HSET', 'lokum:notlar', n.id, JSON.stringify(n)), del: (id) => run('HDEL', 'lokum:notlar', id),
     state: async () => JSON.parse((await run('GET', 'lokum:durum')) || 'null'), setState: (s) => run('SET', 'lokum:durum', JSON.stringify(s)),
-    hit: async (k) => { const n = await run('INCR', `lokum:sinir:${k}`); if (n === 1) await run('EXPIRE', `lokum:sinir:${k}`, 3600); return n; },
+    hit: async (k, sec = 3600) => { await run('SET', `lokum:sinir:${k}`, 0, 'EX', sec, 'NX'); return run('INCR', `lokum:sinir:${k}`); },
   };
 }

@@ -50,7 +50,7 @@ const kind = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'jpg' : b.subarray(0, 4).t
 // Başka bir siteden gelen istekleri reddet.
 export const okOrigin = (req) => { const o = req.headers.get('origin'); try { return req.headers.get('x-lokum') === '1' && !!o && new URL(o).host === req.headers.get('host'); } catch { return false; } };
 
-export async function handle(req, { store, creds, setup, live = false, ip = '?' }) {
+export async function handle(req, { store, creds, setup, limit, live = false, ip = '?' }) {
   const act = new URL(req.url).searchParams.get('do'), c = creds();
   if (req.method === 'GET' && act === 'session') return json(200, { api: true, live, configured: !!c, canSetup: !c && !!setup, user: readToken(req, c) });
   if (req.method === 'GET' && act === 'content') return readToken(req, c) ? json(200, await store.load()) : json(401, { error: 'login' });
@@ -67,6 +67,7 @@ export async function handle(req, { store, creds, setup, live = false, ip = '?' 
     return json(200, { src, ...(await store.photo(src, v.buf)) });
   }
   let body; try { body = await req.json(); } catch { return json(400, { error: 'json' }); }
+  if (!body || typeof body !== 'object') return json(400, { error: 'json' });
 
   if (act === 'setup') {
     if (c || !setup) return json(403, { error: 'configured' });
@@ -77,7 +78,7 @@ export async function handle(req, { store, creds, setup, live = false, ip = '?' 
   }
   if (act === 'login') {
     if (!c) return json(403, { error: 'unconfigured' });
-    if (blocked(ip)) return json(429, { error: 'wait' });
+    if (blocked(ip) || (limit && (await limit(ip)))) return json(429, { error: 'wait' });
     const okPw = check(String(body.password || '').slice(0, 200), c.hash), okUser = same(String(body.user || '').trim(), c.user);
     if (!okPw || !okUser) { miss(ip); return json(401, { error: 'wrong' }); }
     tries.delete(ip);
