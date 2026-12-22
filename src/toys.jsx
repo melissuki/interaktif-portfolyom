@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap, useGSAP, Draggable, RM, useL } from './lib.js';
 import { FORTUNES, BOOKS, STACK, CITIES, ME } from './data.js';
+import { POSTS } from './content.js';
 import { CatFace, ART, artOf, Semsettin } from './art.jsx';
 import { Photos } from './Photos.jsx';
 import { Postcard } from './Page.jsx';
@@ -321,7 +322,7 @@ function Konteyner() {
 
 /* ---------- Evrak çantası: sallanan yaka kartları ---------- */
 function Evrak({ item, onPage }) {
-  const L = useL(), JOBS = item.list, root = useRef();
+  const L = useL(), JOBS = item.list, root = useRef(), said = (i) => POSTS.filter((p) => p.to === `is-${i}`).length;
   useGSAP(() => {
     const swing = (el, from) => gsap.fromTo(el, { rotation: from ?? gsap.getProperty(el, 'rotation') }, { rotation: 0, duration: 3, ease: 'elastic.out(1.2,.18)' });
     gsap.utils.toArray('.badge').forEach((el, i) => {
@@ -330,7 +331,7 @@ function Evrak({ item, onPage }) {
       Draggable.create(el, { type: 'rotation', bounds: { minRotation: -35, maxRotation: 35 }, onPress() { gsap.killTweensOf(el); this.update(); }, onRelease() { swing(el); }, onDragEnd() { play('bell'); }, onClick() { play('pop'); onPage(i, el); } });
     });
   }, { scope: root });
-  return <div className="badges" ref={root}>{JOBS.map((j, i) => <div className="badge" key={i} role="button" tabIndex={0} aria-label={`${L(j.t)}, ${L(j.o)}. ${L(b('Sayfasını aç', 'Open its page', 'Abrir su página'))}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPage(i, e.currentTarget); } }}><i /><div><p className="org">{L(j.o)}</p><h3>{L(j.t)}</h3><p>{L(j.x)}</p><b>{L(j.d)}</b><u>{L(b('Sayfasını aç', 'Open its page', 'Abrir su página'))}</u></div></div>)}</div>;
+  return <div className="badges" ref={root}>{JOBS.map((j, i) => <div className="badge" key={i} role="button" tabIndex={0} aria-label={`${L(j.t)}, ${L(j.o)}. ${L(b('Sayfasını aç', 'Open its page', 'Abrir su página'))}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPage(i, e.currentTarget); } }}><i /><div><p className="org">{L(j.o)}</p><h3>{L(j.t)}</h3><p>{L(j.x)}</p><b>{L(j.d)}</b>{said(i) > 0 && <em>{L(b(`${said(i)} günlük yazısı`, `${said(i)} diary ${said(i) > 1 ? 'entries' : 'entry'}`, `${said(i)} ${said(i) > 1 ? 'entradas' : 'entrada'} de diario`))}</em>}<u>{L(b('Sayfasını aç', 'Open its page', 'Abrir su página'))}</u></div></div>)}</div>;
 }
 
 /* ---------- Şemsettin'in turuncu kedisi: dil modeli eğitimi ---------- */

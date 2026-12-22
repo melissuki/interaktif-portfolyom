@@ -11,7 +11,7 @@ const day = (s) => new Date(`${s}T12:00:00Z`);
 
 // Bir paylaşımın bağlanabileceği kartlar
 export const places = () => [
-  { name: T('Deneyim', 'Experience', 'Experiencia'), items: ITEMS.find((i) => i.id === 'evrak').list.map((j, i) => ({ id: `is-${i}`, name: j.o || j.t })) },
+  { name: T('Deneyim', 'Experience', 'Experiencia'), items: ITEMS.find((i) => i.id === 'evrak').list.map((j, i) => ({ id: `is-${i}`, name: j.o || j.t, role: j.o ? j.t : null })) },
   { name: T('Projeler', 'Projects', 'Proyectos'), items: ITEMS.filter((i) => POINTS[i.id] || i.added).map((i) => ({ id: i.id, name: i.about })) },
   { name: 'Erasmus+', items: CITIES.map((c) => ({ id: c.id, name: c.name })) },
 ];
