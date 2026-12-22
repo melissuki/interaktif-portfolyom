@@ -112,6 +112,7 @@ export default function Mac({ origin, time, onClose, onChange, onShow, onBoard, 
               {err && user && <p className="mberr" role="alert">{L(ERR[err])}<button onClick={() => setErr(null)}>{L(T('Tamam', 'OK', 'Vale'))}</button></p>}
             </div>
           )}
+          {user && !data && err && <p className="mberr" role="alert" style={{ top: 60 }}>{L(T('Dosyalar yüklenemedi.', 'The files could not be loaded.', 'No se pudieron cargar los archivos.'))}<button onClick={() => enter(user).catch(fail)}>{L(T('Yeniden dene', 'Try again', 'Reintentar'))}</button></p>}
           {!user && <Lock ses={ses} err={err} setErr={setErr} time={time} onIn={(u) => enter(u).catch(fail)} />}
           {ask && <div className="mbask" role="alertdialog" aria-label={L(T('Kaydedilmemiş değişiklik', 'Unsaved changes', 'Cambios sin guardar'))}><div><p>{L(T('Kaydetmediğin değişiklikler silinecek.', 'Your unsaved changes will be lost.', 'Se perderán los cambios sin guardar.'))}</p><button autoFocus onClick={() => setAsk(null)}>{L(T('Düzenlemeye dön', 'Keep editing', 'Seguir editando'))}</button><button className="ghost" onClick={() => { const f = ask; dirty.current = false; setAsk(null); f(); }}>{L(T('Kaydetmeden çık', 'Discard', 'Descartar'))}</button></div></div>}
         </div>
