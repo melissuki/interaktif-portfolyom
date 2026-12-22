@@ -58,6 +58,7 @@ export async function handle(req, { store, creds, setup, live = false, ip = '?' 
   if (!okOrigin(req)) return json(403, { error: 'origin' });
   if (act === 'video') { // gövde videonun kendisi
     if (!readToken(req, c)) return json(401, { error: 'login' });
+    if (store.readOnly) return json(503, { error: 'norepo' });
     const raw = Buffer.from(await req.arrayBuffer());
     if (raw.length > (live ? MAX_LIVE : MAX_VIDEO)) return json(413, { error: live ? 'vlive' : 'vsize' });
     let v; try { v = scrub(raw); } catch { return json(400, { error: 'vtype' }); }
@@ -84,6 +85,7 @@ export async function handle(req, { store, creds, setup, live = false, ip = '?' 
   }
   if (act === 'logout') return json(200, {}, { 'set-cookie': cookie('', 0, req) });
   if (!readToken(req, c)) return json(401, { error: 'login' });
+  if (store.readOnly && (act === 'photo' || act === 'content')) return json(503, { error: 'norepo' });
   if (act === 'photo') {
     const buf = Buffer.from(String(body.data || ''), 'base64'), ext = kind(buf);
     if (!ext) return json(400, { error: 'type' });

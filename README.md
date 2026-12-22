@@ -46,7 +46,7 @@ Masadaki MacBook benim panelim. Giriş yapınca eşyaları, günlüğü, durumum
 | --- | --- |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Notlar ve durum. Vercel'e Upstash Redis bağlanınca kendiliğinden geliyor |
 | `ADMIN_USER`, `ADMIN_HASH`, `SESSION_SECRET` | Panele canlıda giriş. Yoksa panel kilitli kalıyor |
-| `GITHUB_REPO`, `GITHUB_TOKEN` | Canlı panelden içerik kaydetmek. Token yalnızca bu repoya, yalnızca "Contents: Read and write" izinli |
+| `GITHUB_REPO`, `GITHUB_TOKEN` | İsteğe bağlı: canlı panelden içerik kaydetmek. Yoksa canlıda yalnızca notlar ve durum çalışıyor. Token yalnızca bu repoya, yalnızca "Contents: Read and write" izinli |
 | `GITHUB_BRANCH` | Boşsa `main` |
 
 ## Ne nerede?

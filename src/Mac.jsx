@@ -24,6 +24,7 @@ const ERR = {
   vtype: T('Bu video açılamadı. MP4 (H.264) olarak kaydedip yeniden dene.', 'This video could not be opened. Save it as MP4 (H.264) and try again.', 'No se pudo abrir el vídeo. Guárdalo como MP4 (H.264) e inténtalo de nuevo.'),
   vsize: T('Video çok uzun. Bir dakikadan kısa bir bölümünü dene.', 'The video is too long. Try a clip under a minute.', 'El vídeo es demasiado largo. Prueba con menos de un minuto.'),
   vlive: T('Canlı siteden en fazla 4 MB video yüklenir. Daha büyüğünü kendi bilgisayarındaki siteden ekle.', 'The live site takes videos up to 4 MB. Add larger ones from the site on your own computer.', 'El sitio publicado acepta vídeos de hasta 4 MB. Añade los más grandes desde tu ordenador.'),
+  norepo: T('Canlı panelden içerik kaydetmek için GitHub anahtarı gerekiyor. Notlar ve durumun çalışıyor; bunu kendi bilgisayarındaki siteden ekle.', 'Saving content from the live site needs a GitHub token. Notes and status work; add this from the site on your own computer.', 'Para guardar contenido desde el sitio publicado hace falta un token de GitHub. Las notas y el estado funcionan; añade esto desde tu ordenador.'),
   server: T('Kaydedilemedi. Yazdıkların burada duruyor, biraz sonra yeniden dene.', 'Could not save. Your edits are still here, try again shortly.', 'No se pudo guardar. Tus cambios siguen aquí, inténtalo de nuevo.'),
 };
 async function api(act, body) {
