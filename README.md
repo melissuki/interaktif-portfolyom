@@ -1,6 +1,6 @@
-# Lokum yaptı
+#İnteraktif Portfolyo
 
-Melis Su Kaya'nın portfolyosu. Ziyaretçi, Melis'in kedisi Lokum'u yönetir ve masadaki eşyaları yere iter. Düşen her eşya bir proje ya da hikâye açar.
+Portfolyom. Ziyaretçiler, kedim Lokum'u yönetir ve masadaki eşyaları yere iter. Düşen her eşya bir proje ya da hikâye açar.
 
 React, GSAP ve Vite ile yazıldı. Çizimler SVG, ses efektleri WebAudio ile kodda üretiliyor.
 
