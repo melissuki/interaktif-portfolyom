@@ -9,6 +9,7 @@ export async function handleNotes(req, { notes, creds, ip = '?' }) {
   if (req.method === 'GET' && act === 'durum') return json(200, { open: !!notes, state: (notes && (await notes.state())) || { mode: 'auto' } });
   if (!notes) return json(503, { error: 'closed' });
   if (req.method === 'GET' && act === 'list') return json(200, { notes: (await notes.all()).filter((n) => n.ok && n.show).sort((a, b) => b.at - a.at).slice(0, 40).map(({ id, name, text, color, at }) => ({ id, name, text, color, at })) });
+  if (req.method === 'GET' && act === 'gunluk') return json(200, { posts: notes.posts ? await notes.posts() : [] });
   if (req.method === 'GET' && act === 'all') return readToken(req, creds()) ? json(200, { notes: (await notes.all()).sort((a, b) => b.at - a.at) }) : json(401, { error: 'login' });
   if (req.method !== 'POST') return json(405, { error: 'method' });
   if (!okOrigin(req)) return json(403, { error: 'origin' });
@@ -44,6 +45,7 @@ export function redis(url, token, fetcher = fetch) {
   return {
     all: async () => (await run('HVALS', 'lokum:notlar')).map((s) => JSON.parse(s)), count: () => run('HLEN', 'lokum:notlar'),
     put: (n) => run('HSET', 'lokum:notlar', n.id, JSON.stringify(n)), del: (id) => run('HDEL', 'lokum:notlar', id),
+    posts: async () => (await run('HVALS', 'lokum:gunluk')).map((s) => JSON.parse(s)), post: (p) => run('HSET', 'lokum:gunluk', p.id, JSON.stringify(p)), unpost: (id) => run('HDEL', 'lokum:gunluk', id),
     state: async () => JSON.parse((await run('GET', 'lokum:durum')) || 'null'), setState: (s) => run('SET', 'lokum:durum', JSON.stringify(s)),
     hit: async (k, sec = 3600) => { await run('SET', `lokum:sinir:${k}`, 0, 'EX', sec, 'NX'); return run('INCR', `lokum:sinir:${k}`); },
   };

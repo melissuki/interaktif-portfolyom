@@ -18,7 +18,7 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 
 ## Teknolojiler
 
-React, GSAP ve Vite. Çizimler SVG, ses efektleri WebAudio ile kodda üretiliyor. Site Vercel'de çalışıyor, notlar ve durumum Upstash Redis'te duruyor.
+React, GSAP ve Vite. Çizimler SVG, ses efektleri WebAudio ile kodda üretiliyor. Site Vercel'de çalışıyor, notlar, durumum ve canlıdan yazdığım günlük Upstash Redis'te duruyor.
 
 ## Çalıştırma
 
@@ -44,9 +44,9 @@ Masadaki MacBook benim panelim. Giriş yapınca eşyaları, günlüğü, durumum
 
 | Değişken | Ne işe yarıyor |
 | --- | --- |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Notlar ve durum. Vercel'e Upstash Redis bağlanınca kendiliğinden geliyor |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Notlar, durum ve canlıda yazılan günlük. Vercel'e Upstash Redis bağlanınca kendiliğinden geliyor |
 | `ADMIN_USER`, `ADMIN_HASH`, `SESSION_SECRET` | Panele canlıda giriş. Yoksa panel kilitli kalıyor |
-| `GITHUB_REPO`, `GITHUB_TOKEN` | İsteğe bağlı: canlı panelden içerik kaydetmek. Yoksa canlıda yalnızca notlar ve durum çalışıyor. Token yalnızca bu repoya, yalnızca "Contents: Read and write" izinli |
+| `GITHUB_REPO`, `GITHUB_TOKEN` | İsteğe bağlı: canlı panelden eşyaları ve görselleri de kaydetmek. Yoksa canlıda notlar, durum ve günlük yazıları çalışıyor. Token yalnızca bu repoya, yalnızca "Contents: Read and write" izinli |
 | `GITHUB_BRANCH` | Boşsa `main` |
 
 ## Ne nerede?

@@ -50,6 +50,7 @@ export default function App() {
   const [note, setNote] = useState(null), [notes, setNotes] = useState([]);
   const loadNotes = () => notesApi('list').then((r) => setNotes(r.notes)).catch(() => {});
   useEffect(() => { loadNotes(); }, []);
+  useEffect(() => { const f = () => refresh((x) => x + 1); addEventListener('gunluk', f); return () => removeEventListener('gunluk', f); }, []);
   const closeNote = () => setNote(null), [quick, setQuick] = useState(false);
   const state = useStatus(), { where, real, note: said } = whereNow(state, time), [diary, setDiary] = useState(null);
   const weather = useWeather(), hava = weather?.kind;

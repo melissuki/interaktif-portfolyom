@@ -1,6 +1,7 @@
 // Koddaki içerik (data.js) ile bilgisayardan eklenen içeriği (public/content/custom.json) birleştirir.
 import { BASE_ITEMS } from './data.js';
 import { ES } from './es.js';
+import { mergePosts } from './posts.js';
 
 export let CUSTOM = { items: {}, added: [] };
 export let ITEMS = BASE_ITEMS;
@@ -9,9 +10,11 @@ export const full = (o) => (typeof o === 'string' ? { tr: o, en: o, es: o } : o 
 const entry = (e) => ({ t: e.t, o: e.s || '', d: '', x: e.x || '', url: e.url });
 const dark = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r * 0.3 + g * 0.59 + b * 0.11 < 150; };
 
+const sorted = (a) => [...a].sort((x, y) => y.at.localeCompare(x.at) || y.id.localeCompare(x.id));
+export const addPosts = (db) => { POSTS = sorted(mergePosts(POSTS, db)); };
 export function applyCustom(c) {
   CUSTOM = { items: c?.items || {}, added: c?.added || [] };
-  POSTS = [...(c?.posts || [])].sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
+  POSTS = sorted(c?.posts || []);
   const old = BASE_ITEMS.map((it) => {
     const o = CUSTOM.items[it.id]; if (!o) return it;
     const list = [...(it.list || []), ...(o.entries || []).map(entry)];

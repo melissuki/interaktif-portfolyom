@@ -24,7 +24,7 @@ const ERR = {
   vtype: T('Bu video açılamadı. MP4 (H.264) olarak kaydedip yeniden dene.', 'This video could not be opened. Save it as MP4 (H.264) and try again.', 'No se pudo abrir el vídeo. Guárdalo como MP4 (H.264) e inténtalo de nuevo.'),
   vsize: T('Video çok uzun. Bir dakikadan kısa bir bölümünü dene.', 'The video is too long. Try a clip under a minute.', 'El vídeo es demasiado largo. Prueba con menos de un minuto.'),
   vlive: T('Canlı siteden en fazla 4 MB video yüklenir. Daha büyüğünü kendi bilgisayarındaki siteden ekle.', 'The live site takes videos up to 4 MB. Add larger ones from the site on your own computer.', 'El sitio publicado acepta vídeos de hasta 4 MB. Añade los más grandes desde tu ordenador.'),
-  norepo: T('Canlı panelden içerik kaydetmek için GitHub anahtarı gerekiyor. Notlar ve durumun çalışıyor; bunu kendi bilgisayarındaki siteden ekle.', 'Saving content from the live site needs a GitHub token. Notes and status work; add this from the site on your own computer.', 'Para guardar contenido desde el sitio publicado hace falta un token de GitHub. Las notas y el estado funcionan; añade esto desde tu ordenador.'),
+  norepo: T('Canlı panelden günlük yazabilir, notları ve durumunu yönetebilirsin. Bunu kendi bilgisayarındaki siteden ekle.', 'From the live site you can write diary posts and manage notes and your status. Add this from the site on your own computer.', 'Desde el sitio publicado puedes escribir en el diario y gestionar las notas y tu estado. Añade esto desde tu ordenador.'),
   server: T('Kaydedilemedi. Yazdıkların burada duruyor, biraz sonra yeniden dene.', 'Could not save. Your edits are still here, try again shortly.', 'No se pudo guardar. Tus cambios siguen aquí, inténtalo de nuevo.'),
 };
 async function api(act, body) {
@@ -83,6 +83,7 @@ export default function Mac({ origin, time, onClose, onChange, onShow, onBoard, 
     const c = await api('content', { content: next, blobs: Object.entries(shas.current).map(([src, sha]) => ({ src, sha })) });
     applyCustom(c); setData(c); onChange(); dirty.current = false;
   };
+  const post = ses?.diary ? async (op) => { const c = await api('post', op); applyCustom(c); setData(c); onChange(); dirty.current = false; } : null;
   const image = async (url) => { const r = await api('photo', { data: url.slice(url.indexOf(',') + 1) }); if (r.sha) shas.current[r.src] = r.sha; setLocal((o) => ({ ...o, [r.src]: url })); return r.src; };
   const upload = async (f) => {
     if (!isFilm(f)) return { src: await image(await shrink(f)) };
@@ -107,7 +108,7 @@ export default function Mac({ origin, time, onClose, onChange, onShow, onBoard, 
                 {ITEMS.map((it) => <li key={it.id}><button aria-pressed={file === it.id} onClick={() => openFile(it.id)}><span className="doc" style={{ '--c': it.bg }}>{artOf(it)}</span><span>{L(it.added ? it.name : it.about)}</span>{(it.added || data.items[it.id]) && <i title={L(T('Senin eklediklerin var', 'Has your additions', 'Tiene cambios tuyos'))} />}</button></li>)}
                 <li><button aria-pressed={file === 'new'} onClick={() => openFile('new')}><span className="doc plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span><span>{L(T('Yeni eşya', 'New item', 'Objeto nuevo'))}</span></button></li>
               </ul>
-              {file === 'state' ? <StatusWin fail={fail} onClose={() => setFile(null)} /> : file === 'diary' ? <DiaryWin {...{ data, dirty, save, upload, src, fail, guard }} live={ses.live} onSee={onDiary} onClose={() => setFile(null)} /> : file === 'notes' ? <Inbox notes={notes} reload={() => { onChange(); return loadNotes(); }} fail={fail} onBoard={onBoard} onClose={() => setFile(null)} /> : file ? <Editor key={file} id={file} data={data} live={ses.live} {...{ dirty, flash, save, upload, src, fail, onShow }} onSaved={(id) => { setErr(null); setFile(id); }} onClose={() => guard(() => setFile(null))} />
+              {file === 'state' ? <StatusWin fail={fail} onClose={() => setFile(null)} /> : file === 'diary' ? <DiaryWin {...{ data, dirty, save, post, upload, src, fail, guard }} live={ses.live} onSee={onDiary} onClose={() => setFile(null)} /> : file === 'notes' ? <Inbox notes={notes} reload={() => { onChange(); return loadNotes(); }} fail={fail} onBoard={onBoard} onClose={() => setFile(null)} /> : file ? <Editor key={file} id={file} data={data} live={ses.live} {...{ dirty, flash, save, upload, src, fail, onShow }} onSaved={(id) => { setErr(null); setFile(id); }} onClose={() => guard(() => setFile(null))} />
                 : <p className="tip">{L(T('Bir dosyaya bas: yazısını değiştir, bilgi, bağlantı ya da görsel ekle. Yeni eşya masanın sonuna konur.', 'Open a file to change its text or add details, links and pictures. New items go to the end of the desk.', 'Abre un archivo para cambiar el texto o añadir datos, enlaces e imágenes. Los objetos nuevos van al final de la mesa.'))}</p>}
               {err && user && <p className="mberr" role="alert">{L(ERR[err])}<button onClick={() => setErr(null)}>{L(T('Tamam', 'OK', 'Vale'))}</button></p>}
             </div>

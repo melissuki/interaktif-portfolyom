@@ -52,7 +52,7 @@ export const okOrigin = (req) => { const o = req.headers.get('origin'); try { re
 
 export async function handle(req, { store, creds, setup, limit, live = false, ip = '?' }) {
   const act = new URL(req.url).searchParams.get('do'), c = creds();
-  if (req.method === 'GET' && act === 'session') return json(200, { api: true, live, configured: !!c, canSetup: !c && !!setup, user: readToken(req, c) });
+  if (req.method === 'GET' && act === 'session') return json(200, { api: true, live, configured: !!c, canSetup: !c && !!setup, diary: !!store.post, user: readToken(req, c) });
   if (req.method === 'GET' && act === 'content') return readToken(req, c) ? json(200, await store.load()) : json(401, { error: 'login' });
   if (req.method !== 'POST') return json(405, { error: 'method' });
   if (!okOrigin(req)) return json(403, { error: 'origin' });
@@ -86,6 +86,13 @@ export async function handle(req, { store, creds, setup, limit, live = false, ip
   }
   if (act === 'logout') return json(200, {}, { 'set-cookie': cookie('', 0, req) });
   if (!readToken(req, c)) return json(401, { error: 'login' });
+  // Canlı panelden günlük: her yazı tek başına kaydedilir, açık kalmış eski bir sekme ötekileri silemez.
+  if (act === 'post' && store.post) {
+    if (body.del !== undefined) { if (!/^g-[a-z0-9]{4,20}$/.test(body.del)) return json(400, { error: 'json' }); await store.drop(body.del); return json(200, await store.load()); }
+    const p = clean({ posts: [body.post] }).posts?.[0]; if (!p || !(p.text || p.photos)) return json(400, { error: 'json' });
+    const old = (await store.load()).posts || []; if (old.length >= 400 && !old.some((x) => x.id === p.id)) return json(503, { error: 'full' });
+    await store.post(p); return json(200, await store.load());
+  }
   if (store.readOnly && (act === 'photo' || act === 'content')) return json(503, { error: 'norepo' });
   if (act === 'photo') {
     const buf = Buffer.from(String(body.data || ''), 'base64'), ext = kind(buf);
