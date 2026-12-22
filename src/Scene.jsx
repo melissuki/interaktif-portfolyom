@@ -4,7 +4,7 @@ import { TOYS, Album } from './toys.jsx';
 import { Photos } from './Photos.jsx';
 import Page, { pagesOf, isProject } from './Page.jsx';
 
-export default function Scene({ item, origin, left, snd, onClose, onReport }) {
+export default function Scene({ item, origin, left, snd, phone, onClose, onReport }) {
   const L = useL(), root = useRef(), btn = useRef(), busy = useRef(false), Toy = TOYS[item.id] || Album, pages = pagesOf(item), [page, setPage] = useState(null);
   const onPage = (at, from) => setPage({ at, from });
   useGSAP(() => {
@@ -28,7 +28,7 @@ export default function Scene({ item, origin, left, snd, onClose, onReport }) {
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, []);
   return (
-    <section className="scene" ref={root} role="dialog" aria-modal="true" aria-label={L(item.about)} style={{ '--bg': item.bg, '--fg': item.fg, '--ac': item.ac }}>
+    <section className={`scene ${phone ? 'one' : ''}`} ref={root} role="dialog" aria-modal="true" aria-label={L(item.about)} style={{ '--bg': item.bg, '--fg': item.fg, '--ac': item.ac }}>
       <div className="wrap" inert={!!page}>
         <div className="info">
           <p className="from">{L(item.name)}{!item.added && `: ${L(item.about)}`}</p>
@@ -43,7 +43,7 @@ export default function Scene({ item, origin, left, snd, onClose, onReport }) {
       </div>
       {page && <Page pages={pages} {...page} onClose={() => setPage(null)} />}
       {snd}
-      <button className="back" ref={btn} inert={!!page} onClick={() => leave(onClose)}>{left > 0 ? L({ tr: `Masaya dön (${left} eşya ayakta)`, en: `Back to the desk (${left} still standing)`, es: `Volver a la mesa (quedan ${left} en pie)` }) : L({ tr: 'Masaya dön', en: 'Back to the desk' })}</button>
+      <button className="back" ref={btn} inert={!!page} onClick={() => leave(onClose)}>{phone ? L({ tr: 'Geri dön', en: 'Go back', es: 'Volver' }) : left > 0 ? L({ tr: `Masaya dön (${left} eşya ayakta)`, en: `Back to the desk (${left} still standing)`, es: `Volver a la mesa (quedan ${left} en pie)` }) : L({ tr: 'Masaya dön', en: 'Back to the desk' })}</button>
     </section>
   );
 }

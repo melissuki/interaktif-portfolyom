@@ -14,6 +14,7 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 - **Not panosu:** Bana not bırakabilirsin. Onayladıklarımı duvardaki panoya asıyorum.
 - **Günlük:** Atölyeden, projelerden ve hayattan paylaşımlarım çekmecedeki defterde. Sayfaları gerçek kitap gibi dönüyor.
 - **Vaktim yok:** Acelesi olan zile basıyor, kısa özet açılıyor.
+- **Telefonda ayrı tasarım:** Küçük ekranda masa yok. Projelerim renkli şeritler halinde tek sütunda, Lokum da en üstte duruyor.
 - **Üç dil:** Türkçe, İngilizce ve İspanyolca.
 
 ## Teknolojiler

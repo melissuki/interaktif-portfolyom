@@ -14,6 +14,8 @@ import { useWeather, weatherLine } from './weather.js';
 import Diary from './Diary.jsx';
 import { useStatus, whereNow } from './status.js';
 import Quick from './Quick.jsx';
+import Phone, { usePhone } from './Phone.jsx';
+import Page from './Page.jsx';
 import Notes, { NoteIcon } from './Notes.jsx';
 import { notesApi } from './notesApi.js';
 
@@ -32,6 +34,7 @@ export default function App() {
   const [ended, setEnded] = useState(false);
   const world = useRef(), hands = useRef(), colors = useRef(null), shoutT = useRef();
   const t = (tr, en) => pick(lang, { tr, en });
+  const phone = usePhone(), [page, setPage] = useState(null);
   const [mac, setMac] = useState(null), [, refresh] = useState(0);
   const n = fallen.filter((f) => ITEMS.some((i) => i.id === f)).length, total = ITEMS.length;
 
@@ -44,9 +47,10 @@ export default function App() {
     s.setProperty('--low', low); s.setProperty('--stars', night ? 1 : 0);
     gsap.to({}, { duration: colors.current && !RM ? 2 : 0.01, onUpdate() { const p = this.progress(); VARS.forEach((k, i) => s.setProperty(k, mix[i](p))); } });
     colors.current = to;
+    if (!hands.current) return;
     hands.current.querySelector('.hh').setAttribute('transform', `rotate(${time.h * 30} 50 50)`);
     hands.current.querySelector('.mh').setAttribute('transform', `rotate(${(time.h % 1) * 360} 50 50)`);
-  }, [time]);
+  }, [time, phone]);
   const [note, setNote] = useState(null), [notes, setNotes] = useState([]);
   const loadNotes = () => notesApi('list').then((r) => setNotes(r.notes)).catch(() => {});
   useEffect(() => { loadNotes(); }, []);
@@ -58,7 +62,7 @@ export default function App() {
   const flipSound = () => { const v = !sound; setSnd(v); localStorage.setItem('ses', v ? '1' : '0'); setSound(v).then(() => v && play('meow')); };
   // Geçen sefer açık bıraktıysa ilk dokunuşta geri gelir (tarayıcılar kendiliğinden ses çalmaya izin vermez).
   useEffect(() => {
-    if (localStorage.getItem('ses') !== '1') return;
+    if (phone || localStorage.getItem('ses') !== '1') return; // telefonda ses düğmesi yok
     const go = (e) => { stop(); if (!e.target.closest?.('.snd[aria-pressed]')) { setSnd(true); setSound(true); } }, stop = () => { removeEventListener('click', go, true); removeEventListener('keydown', go, true); };
     addEventListener('click', go, true); addEventListener('keydown', go, true); return stop;
   }, []);
@@ -71,9 +75,13 @@ export default function App() {
     if (n === total && !ended) { setEnded(true); gsap.delayedCall(0.8, () => setEnding(true)); }
   };
 
+  const busy = !!open || report || quick || ending || !!mac || !!diary;
+  const langs = <div className="langs" role="group" aria-label={t('Dil', 'Language')}>{LANGS.map(([k, name]) => <button key={k} lang={k} aria-label={name} aria-pressed={lang === k} onClick={() => setLang(k)}>{k.toUpperCase()}</button>)}</div>;
   return (
     <Lang.Provider value={lang}>
       <Light />
+      {phone ? <Phone inert={busy || !!page} status={status} here={real && where === 'home'} langs={langs} onNote={setNote} onDiary={() => setDiary({ x: innerWidth / 2 })} onMac={() => setMac({ x: innerWidth / 2, y: innerHeight })}
+        onPage={(id, pages, at, from) => setPage({ pages, at, from })} onScene={(id, origin) => setOpen({ id, origin })} /> : <>
       <World ref={world} where={where} real={real} said={said} away={state?.mode === 'home' && !real} onDiary={(o) => { setNote(null); setDiary(o); }} hava={hava} note={weatherLine(weather, isNight(time))} onShout={() => { setShout(n); clearTimeout(shoutT.current); shoutT.current = setTimeout(() => setShout(null), 6000); }} fallen={fallen} locked={!!open || report || quick || ending || !!mac || !!diary} onMac={(o) => { setNote(null); setMac(o); }} notes={notes} onNote={setNote} onQuick={() => { setNote(null); setQuick(true); }}
         onFall={(id, origin) => { setNote(null); setFallen((f) => (f.includes(id) ? f : [...f, id])); setOpen({ id, origin }); }}
         onOpen={(id, origin) => { setNote(null); setOpen({ id, origin }); }} />
@@ -82,17 +90,19 @@ export default function App() {
         <nav>
           <button className="snd wr" onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); setNote({ x: b.left + b.width / 2, y: b.bottom }); }} aria-label={t('Melis’e not bırak', 'Leave Melis a note')}><NoteIcon /></button>
           {sndBtn}
-          <div className="langs" role="group" aria-label={t('Dil', 'Language')}>{LANGS.map(([k, name]) => <button key={k} lang={k} aria-label={name} aria-pressed={lang === k} onClick={() => setLang(k)}>{k.toUpperCase()}</button>)}</div>
+          {langs}
           <button className="main" onClick={() => setReport(true)}>{t('Hasar raporu', 'Damage report')}<i>{n}/{total}</i></button>
         </nav>
       </header>
-      {open && <Scene key={open.id} item={ITEMS.find((i) => i.id === open.id)} origin={open.origin} left={total - n} snd={sndBtn} onClose={close} onReport={() => { setOpen(null); setReport(true); }} />}
+      </>}
+      {page && <Page {...page} onClose={() => setPage(null)} />}
+      {open && <Scene key={open.id} item={ITEMS.find((i) => i.id === open.id)} origin={open.origin} left={total - n} snd={phone ? null : sndBtn} phone={phone} onClose={phone ? () => setOpen(null) : close} onReport={() => { setOpen(null); setReport(true); }} />}
       {diary && <Diary from={diary} onClose={() => setDiary(null)} />}
       {note && !open && !report && !quick && !ending && !mac && <Notes list={notes} from={note} onClose={closeNote} />}
-      {mac && <Mac onDiary={() => { setMac(null); setDiary({ x: innerWidth / 2 }); }} onBoard={() => { setMac(null); world.current.board(); }} origin={mac} time={time.text} onClose={() => setMac(null)} onChange={() => { refresh((x) => x + 1); loadNotes(); }} onShow={(id) => { setMac(null); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
+      {mac && <Mac onDiary={() => { setMac(null); setDiary({ x: innerWidth / 2 }); }} onBoard={() => { setMac(null); world.current?.board(); }} origin={mac} time={time.text} onClose={() => setMac(null)} onChange={() => { refresh((x) => x + 1); loadNotes(); }} onShow={(id) => { setMac(null); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
       {quick && <Quick onClose={() => setQuick(false)} onReport={() => { setQuick(false); setReport(true); }} />}
       {report && <Report fallen={fallen} onClose={() => setReport(false)} onOpen={(id) => { setReport(false); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
-      {ending && <Ending onReport={() => { setEnding(false); setReport(true); }} onTidy={() => { setEnding(false); setEnded(false); setFallen([]); world.current.tidy(); }} />}
+      {ending && <Ending onReport={() => { setEnding(false); setReport(true); }} onTidy={() => { setEnding(false); setEnded(false); setFallen([]); world.current?.tidy(); }} />}
     </Lang.Provider>
   );
 }
