@@ -14,7 +14,7 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 - **Not panosu:** Bana not bırakabilirsin. Onayladıklarımı duvardaki panoya asıyorum.
 - **Günlük:** Atölyeden, projelerden ve hayattan paylaşımlarım çekmecedeki defterde. Sayfaları gerçek kitap gibi dönüyor.
 - **Vaktim yok:** Acelesi olan zile basıyor, kısa özet açılıyor.
-- **Telefonda ayrı tasarım:** Küçük ekranda masa yok. Projelerim renkli şeritler halinde tek sütunda, Lokum da en üstte duruyor.
+- **Telefonda bambaşka:** Küçük ekranda bu kez Lokum'un kendisi düşüyor. Kaydırdıkça 16 katlı bir apartmanda döşemeleri kırarak iniyor, her katta bir işim var. Acelesi olan asansöre biniyor.
 - **Üç dil:** Türkçe, İngilizce ve İspanyolca.
 
 ## Teknolojiler
