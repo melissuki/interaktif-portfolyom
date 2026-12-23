@@ -35,13 +35,17 @@ const Box = () => (
     <circle cx="106" cy="92" r="10" fill="#f3d58c" /><path d="M106 92l5-7" stroke="#7a5138" strokeWidth="3" strokeLinecap="round" /><circle cx="138" cy="92" r="10" fill="#f3d58c" /><path d="M138 92l-6-5" stroke="#7a5138" strokeWidth="3" strokeLinecap="round" />
   </svg>
 );
-export default function Radio({ radio, className = '', style }) {
-  const L = useL(), on = radio.playing, s = on ? radio.now : radio.last; if (!s) return null;
-  const head = on ? L(T('Melis şu an dinliyor', 'Melis is listening to', 'Melis está escuchando')) : L(T('Melis en son dinledi', 'Melis last listened to', 'Lo último que escuchó Melis'));
-  return (
-    <a className={`radio ${on ? 'on' : ''} ${className}`} style={style} href={s.url} target="_blank" rel="noreferrer" title={`${s.title}, ${s.by}`} aria-label={`${head}: ${s.title}, ${s.by}. ${L(T('Spotify’da aç', 'Open in Spotify', 'Abrir en Spotify'))}`}>
-      <span className="rbox"><Box />{on && [0, 1, 2].map((i) => <i key={i} aria-hidden="true">{i % 2 ? '♫' : '♪'}</i>)}</span>
-      <span className="rcard">{s.cover && <img key={s.cover} src={s.cover} alt="" width="76" height="76" />}<span className="rtxt"><small>{head}</small><b>{s.title}</b><span>{s.by}</span></span><Spotify /></span>
-    </a>
-  );
+const Notes = () => [0, 1, 2].map((i) => <i key={i} aria-hidden="true">{i % 2 ? '♫' : '♪'}</i>);
+const useSong = (radio) => {
+  const L = useL(), on = radio.playing, s = on ? radio.now : radio.last, head = on ? L(T('Melis şu an dinliyor', 'Melis is listening to', 'Melis está escuchando')) : L(T('Melis en son dinledi', 'Melis last listened to', 'Lo último que escuchó Melis'));
+  return s && { s, on, head, link: { href: s.url, target: '_blank', rel: 'noreferrer', title: `${s.title}, ${s.by}`, 'aria-label': `${head}: ${s.title}, ${s.by}. ${L(T('Spotify’da aç', 'Open in Spotify', 'Abrir en Spotify'))}` } };
+};
+const Card = ({ s, head }) => <>{s.cover && <img key={s.cover} src={s.cover} alt="" width="76" height="76" />}<span className="rtxt"><small>{head}</small><b>{s.title}</b><span>{s.by}</span></span><Spotify /></>;
+// Bilgisayarda radyo masanın üstünde durur, şarkı saatin yanında yazar.
+export function RadioBox({ radio, x }) { return <div className={`radio ${radio.playing ? 'on' : ''}`} style={{ left: x }} aria-hidden="true"><span className="rbox"><Box />{radio.playing && <Notes />}</span></div>; }
+export function RadioCard({ radio }) { const r = useSong(radio); return r && <a className="rcard" {...r.link}><Card {...r} /></a>; }
+// Telefonda radyo ve şarkı birlikte durur.
+export default function Radio({ radio }) {
+  const r = useSong(radio); if (!r) return null;
+  return <a className={`radio tradio ${r.on ? 'on' : ''}`} {...r.link}><span className="rbox"><Box />{r.on && <Notes />}</span><span className="rcard"><Card {...r} /></span></a>;
 }

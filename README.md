@@ -13,7 +13,7 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 - **Melis masada mı?** Durumumu ben ayarlıyorum. Ayarlamazsam site saate göre tahmin ediyor.
 - **Not panosu:** Bana not bırakabilirsin. Onayladıklarımı duvardaki panoya asıyorum.
 - **Günlük:** Atölyeden, projelerden ve hayattan paylaşımlarım çekmecedeki defterde. Sayfaları gerçek kitap gibi dönüyor.
-- **Radyo:** Masanın altındaki radyo, Mac'imdeki Spotify'da o an ne çaldığını gösteriyor. Çalmıyorsa son şarkım duruyor.
+- **Radyo:** Masadaki radyo, Mac'imdeki Spotify'da o an ne çaldığını gösteriyor. Çalmıyorsa son şarkım duruyor.
 - **Vaktim yok:** Acelesi olan zile basıyor, kısa özet açılıyor.
 - **Telefonda bambaşka:** Küçük ekranda bu kez Lokum'un kendisi düşüyor. Kaydırdıkça 16 katlı bir apartmanda döşemeleri kırarak iniyor, her katta bir işim var. Acelesi olan asansöre biniyor.
 - **Üç dil:** Türkçe, İngilizce ve İspanyolca.

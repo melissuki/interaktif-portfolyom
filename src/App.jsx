@@ -18,7 +18,7 @@ import Phone, { usePhone } from './Phone.jsx';
 import Page from './Page.jsx';
 import Notes, { NoteIcon } from './Notes.jsx';
 import { notesApi } from './notesApi.js';
-import { useRadio } from './Radio.jsx';
+import { RadioCard, useRadio } from './Radio.jsx';
 
 const LANGS = [['tr', 'Türkçe'], ['en', 'English'], ['es', 'Español']];
 const start = () => { const s = localStorage.getItem('dil'), n = navigator.language?.slice(0, 2); return s || (LANGS.some(([k]) => k === n) ? n : 'en'); };
@@ -89,6 +89,7 @@ export default function App() {
         onOpen={(id, origin) => { setNote(null); setOpen({ id, origin }); }} />
       <header className="hud" inert={!!open || report || quick || ending || !!mac || !!diary}>
         <div className="clock"><Clock handsRef={hands} /><p><b><time>{time.text}</time></b><span aria-live="polite" className={real && where === 'home' && shout === null ? 'here' : ''}>{status}</span></p></div>
+        {radio && <RadioCard radio={radio} />}
         <nav>
           <button className="snd wr" onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); setNote({ x: b.left + b.width / 2, y: b.bottom }); }} aria-label={t('Melis’e not bırak', 'Leave Melis a note')}><NoteIcon /></button>
           {sndBtn}

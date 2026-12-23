@@ -84,7 +84,7 @@ export default function Phone({ radio, inert, status, here, langs, onPage, onSce
           <p className="tnote">{L(NOTE)}</p>
           <div className="tdesk"><span>{L(T('Kaydır, düşelim', 'Scroll and we fall', 'Desliza y caemos'))}</span></div>
         </header>
-        {radio && <Radio radio={radio} className="tradio" />}
+        {radio && <Radio radio={radio} />}
         {all.map((it, i) => (
           <section key={it.id} className={`tfloor ${i % 2 ? 'odd' : ''}`} style={{ '--bg': it.bg, '--fg': it.fg }}>
             <div className="tslab" aria-hidden="true"><b /><b />{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} />)}</div>
