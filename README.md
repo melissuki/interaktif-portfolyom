@@ -13,6 +13,7 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 - **Melis masada mı?** Durumumu ben ayarlıyorum. Ayarlamazsam site saate göre tahmin ediyor.
 - **Not panosu:** Bana not bırakabilirsin. Onayladıklarımı duvardaki panoya asıyorum.
 - **Günlük:** Atölyeden, projelerden ve hayattan paylaşımlarım çekmecedeki defterde. Sayfaları gerçek kitap gibi dönüyor.
+- **Radyo:** Masanın altındaki radyo, Spotify'da o an ne dinlediğimi gösteriyor. Çalmıyorsa son şarkım duruyor.
 - **Vaktim yok:** Acelesi olan zile basıyor, kısa özet açılıyor.
 - **Telefonda bambaşka:** Küçük ekranda bu kez Lokum'un kendisi düşüyor. Kaydırdıkça 16 katlı bir apartmanda döşemeleri kırarak iniyor, her katta bir işim var. Acelesi olan asansöre biniyor.
 - **Üç dil:** Türkçe, İngilizce ve İspanyolca.
@@ -46,6 +47,7 @@ Masadaki MacBook benim panelim. Giriş yapınca eşyaları, günlüğü, durumum
 | Değişken | Ne işe yarıyor |
 | --- | --- |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Notlar, durum ve canlıda yazılan günlük. Vercel'e Upstash Redis bağlanınca kendiliğinden geliyor |
+| `SPOTIFY_CLIENT_ID` | İsteğe bağlı: radyo. Spotify geliştirici panelinde açtığım uygulamanın kimliği, gizli değil. Dönüş adresi `https://interaktif-portfolyom.vercel.app/api/radyo-donus`. İzni panelde Radyo'dan veriyorum, 6 ayda bir yeniliyorum |
 | `ADMIN_USER`, `ADMIN_HASH`, `SESSION_SECRET` | Panele canlıda giriş. Yoksa panel kilitli kalıyor |
 | `GITHUB_REPO`, `GITHUB_TOKEN` | İsteğe bağlı: canlı panelden eşyaları ve görselleri de kaydetmek. Yoksa canlıda notlar, durum ve günlük yazıları çalışıyor. Token yalnızca bu repoya, yalnızca "Contents: Read and write" izinli |
 | `GITHUB_BRANCH` | Boşsa `main` |
@@ -63,6 +65,7 @@ Masadaki MacBook benim panelim. Giriş yapınca eşyaları, günlüğü, durumum
 | `src/Melis.jsx`, `src/art.jsx` | Çizimler |
 | `src/Mac.jsx`, `src/MacHome.jsx`, `src/status.js` | Bilgisayar ekranı, panel ve durum |
 | `src/Diary.jsx`, `src/Book.jsx` | Günlük ve sayfa çevirme |
+| `src/Radio.jsx`, `server/radio.js` | Radyo ve Spotify bağlantısı |
 | `src/Page.jsx`, `src/pages.js` | Kart sayfaları. Fotoğraf ve videolar `public/medya` klasöründe, `MEDIA` listesinde |
 | `src/sound.js`, `public/muzik.m4a` | Ses efektleri ve arka plan şarkısı |
 | `server/`, `api/` | Giriş, kaydetme, notlar ve video hazırlama |

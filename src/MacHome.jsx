@@ -1,4 +1,5 @@
 // Melis'in bilgisayarındaki iki kişisel pencere: Durumum ve Günlük.
+import { radioApi } from './Radio.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useL } from './lib.js';
 import { full } from './content.js';
@@ -12,6 +13,35 @@ export const Thumb = ({ p, src }) => <span className="thumb">{film(p.src) && !p.
 const Head = ({ title, onClose, children }) => { const L = useL(); return <header><button type="button" className="red" onClick={onClose} aria-label={L(T('Pencereyi kapat', 'Close window', 'Cerrar ventana'))} /><b>{title}</b>{children}</header>; };
 export const StateIcon = () => <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></svg>;
 export const DiaryIcon = () => <svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9.5 3v18M12.5 8h3M12.5 11.5h3" /></svg>;
+
+export const RadioIcon = () => <svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM7 9l9-5M15 13h3M15 16h3" /><circle cx="8.5" cy="14.5" r="2.8" /></svg>;
+const BACK = {
+  tamam: T('Radyo bağlandı. Spotify’da bir şarkı aç, birkaç saniye içinde odada görünür.', 'The radio is connected. Play a song on Spotify and it shows up within seconds.', 'La radio está conectada. Pon una canción en Spotify y aparecerá en segundos.'),
+  vazgecti: T('Spotify izni verilmedi, radyo bağlanmadı.', 'Spotify access was not granted, so the radio is not connected.', 'No se dio permiso en Spotify; la radio no está conectada.'),
+  hata: T('Bağlantı tamamlanamadı. Yeniden dene.', 'The connection did not finish. Try again.', 'La conexión no se completó. Inténtalo de nuevo.'),
+};
+export function RadioWin({ back, fail, onClose }) {
+  const L = useL(), [s, setS] = useState(null), [msg, setMsg] = useState(BACK[back] ? L(BACK[back]) : ''), [wait, setWait] = useState(false);
+  const load = () => radioApi('durum').then(setS).catch((e) => (e.code === 'login' ? fail(e) : setS({ closed: true })));
+  useEffect(() => { load(); }, []);
+  const go = async (act) => {
+    setWait(true); setMsg('');
+    try { const r = await radioApi(act, true); if (r.url) { location.href = r.url; return; } dispatchEvent(new Event('lokum-radyo')); play('pop'); setMsg(L(T('Radyo kaldırıldı, dinlediklerin artık görünmüyor.', 'The radio is gone; your music is no longer shown.', 'La radio se quitó; tu música ya no se ve.'))); await load(); }
+    catch (e) { if (e.code === 'login') fail(e); else setMsg(e.code === 'host' ? L(T(`Bunu ${e.site} adresinden yap.`, `Do this from ${e.site}.`, `Hazlo desde ${e.site}.`)) : L(BACK.hata)); }
+    setWait(false);
+  };
+  const until = s?.until && new Date(s.until).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <form className="mbwin" onSubmit={(e) => { e.preventDefault(); go('bagla'); }}><Head title={L(T('Radyo', 'Radio', 'Radio'))} onClose={onClose} />
+      <div className="mbbody">{!s ? <p>…</p> : s.closed ? <p>{L(T('Radyo yalnızca canlı siteden bağlanır. Melis’in bilgisayarını orada aç.', 'The radio is connected from the live site. Open Melis’s computer there.', 'La radio se conecta desde el sitio publicado. Abre allí el ordenador de Melis.'))}</p> : !s.ready ? <p>{L(T('Spotify uygulama kimliği henüz ayarlanmadı. Adımlar README’de.', 'The Spotify client ID is not set yet. See the README.', 'Falta el ID de cliente de Spotify. Mira el README.'))}</p> : <>
+        <p className="hint" role="status">{s.expired ? L(T('Spotify izninin süresi doldu. Yeniden bağla.', 'Spotify access has expired. Connect again.', 'El permiso de Spotify caducó. Conéctala otra vez.')) : s.connected ? L(T(`Radyo bağlı. İzin yaklaşık ${until} tarihinde dolar, o zaman yeniden bağlarsın.`, `The radio is connected. Access runs out around ${until}; connect again then.`, `La radio está conectada. El permiso caduca hacia el ${until}; entonces conéctala de nuevo.`)) : L(T('Radyo bağlı değil, odada görünmüyor.', 'The radio is not connected and not shown in the room.', 'La radio no está conectada ni se ve en la habitación.'))}</p>
+        <p>{L(T('Ziyaretçiler o an çalan şarkının adını, sanatçısını ve kapağını görür. Çalmıyorsa son şarkın görünür. Site hesabında hiçbir şeyi değiştiremez.', 'Visitors see the title, artist and cover of the current song, or your last one. The site cannot change anything in your account.', 'Se ve el título, artista y portada de la canción actual, o la última. El sitio no puede cambiar nada en tu cuenta.'))}</p>
+        <p>{L(T('Bir şarkıyı göstermek istemiyorsan Spotify’da gizli oturum aç ya da radyoyu buradan kaldır.', 'To keep a song to yourself, start a private session in Spotify or remove the radio here.', 'Para no mostrar una canción, usa una sesión privada en Spotify o quita la radio aquí.'))}</p></>}
+      </div>
+      <footer><p role="status">{msg}</p>{s?.connected && <button type="button" className="ghost" disabled={wait} onClick={() => go('kopar')}>{L(T('Radyoyu kaldır', 'Remove the radio', 'Quitar la radio'))}</button>}{s?.ready && <button disabled={wait}>{s.connected ? L(T('İzni yenile', 'Renew access', 'Renovar permiso')) : L(T('Spotify’a bağla', 'Connect Spotify', 'Conectar Spotify'))}</button>}</footer>
+    </form>
+  );
+}
 
 const MODES = [
   ['home', T('Masa başındayım', 'At my desk', 'En mi mesa'), T('Ziyaretçi seni şu an çalışırken görür.', 'Visitors see you working right now.', 'Los visitantes te ven trabajando.')],

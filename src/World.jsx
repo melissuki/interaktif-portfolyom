@@ -7,6 +7,7 @@ import { Wall, Rug, Yarn, PERIOD } from './Room.jsx';
 import { Melis, Laptop, Lamp } from './Melis.jsx';
 import { play } from './sound.js';
 import { NoteIcon } from './Notes.jsx';
+import Radio from './Radio.jsx';
 
 // Dünya 900 birim yüksekliğinde; ekran yüksekliğine göre ölçeklenir.
 const H = 900, BASE = 624, FLOOR = 862, STEP = 370, CAT_W = 300, ROOM = 120;
@@ -30,7 +31,7 @@ const SAY = {
 const PLAY = T('Oyna!', 'Play!', '¡Juega!');
 const NOTE = T('Melis’e not bırak', 'Leave Melis a note', 'Deja una nota a Melis');
 
-export default function World({ ref, fallen, onFall, onOpen, locked, where, real, said: words, away, onDiary, hava, note, notes, onNote, onQuick, onShout, onMac }) {
+export default function World({ ref, fallen, onFall, onOpen, locked, where, real, said: words, away, onDiary, radio, hava, note, notes, onNote, onQuick, onShout, onMac }) {
   const L = useL();
   const root = useRef(), world = useRef(), wall = useRef(), paper = useRef(), floor = useRef(), cat = useRef(), arm = useRef(), bubble = useRef(), els = useRef({});
   const [view, setView] = useState(fit);
@@ -344,7 +345,7 @@ export default function World({ ref, fallen, onFall, onOpen, locked, where, real
         </div>
         <div className="layer" ref={world}>
           {Array.from({ length: Math.ceil(width / 2200) }, (_, i) => <div key={i} className="rug" style={{ left: 260 + i * 2200 }} aria-hidden="true"><Rug /></div>)}
-          {Array.from({ length: Math.ceil(width / 2200) }, (_, i) => <button key={i} className="yarn" style={{ left: (wide ? 1060 : small ? 560 : 330) + i * 2200, top: wide ? 806 : 738 }} onClick={throwYarn} aria-label={L(T('Yumağı Lokum’a at', 'Throw the yarn to Lokum', 'Lanza el ovillo a Lokum'))}><Yarn /></button>)}
+          {Array.from({ length: Math.ceil(width / 2200) }, (_, i) => <button key={i} className="yarn" style={{ left: (wide || radio ? 1060 : small ? 560 : 330) + i * 2200, top: wide ? 806 : 738 }} onClick={throwYarn} aria-label={L(T('Yumağı Lokum’a at', 'Throw the yarn to Lokum', 'Lanza el ovillo a Lokum'))}><Yarn /></button>)}
                     <div className={`title ${wide ? '' : 'slim'}`} style={{ width: wide ? start - 300 : view.vis - 40 }}>
             <h1>{ME.name}</h1>
             <p>{L(intro)}{note && !(real && where === 'home') && ` ${L(note)}`}</p>
@@ -364,6 +365,7 @@ export default function World({ ref, fallen, onFall, onOpen, locked, where, real
               <svg viewBox="0 0 150 92" aria-hidden="true"><ellipse cx="75" cy="85" rx="70" ry="7" fill="#3b1530" opacity=".25" /><path d="M12 74h126v9q0 5-6 5H18q-6 0-6-5z" fill="#4a2338" /><g className="dome"><path d="M22 74q2-50 53-50t53 50z" fill="#e2b04f" /><path d="M36 68q5-34 32-38-14 12-18 38z" fill="#fff3cf" opacity=".75" /><path d="M100 30q24 12 28 44h-15q0-28-13-44z" fill="#9b6f22" opacity=".45" /><path d="M20 70h110v6H20z" fill="#b98630" /><path d="M71 12h8v14h-8z" fill="#9b6f22" /><ellipse cx="75" cy="11" rx="13" ry="6" fill="#f3d58c" /></g></svg></>}
             <b>{L(T('Vaktim yok', 'No time', 'Sin tiempo'))}</b>
           </button>
+          {radio && <Radio radio={radio} className={wide ? '' : 'slim'} />}
           {wide && <div className="lamp" aria-hidden="true"><Lamp /></div>}
           <div className={`seat top ${wide ? '' : 'slim'}`} aria-hidden="true"><Laptop where={where} note={real && words ? words : where === 'sleep' ? L({ tr: 'Uyuyorum. Lokum, uslu dur.', en: 'Sleeping. Lokum, be good.' }) : real || away ? L(T('Dışarıdayım. Lokum, uslu dur.', 'I am out. Lokum, be good.', 'Estoy fuera. Lokum, pórtate bien.')) : L({ tr: 'Kahvedeyim. Lokum, uslu dur.', en: 'Out for coffee. Lokum, be good.' })} /></div>
           <button className={`tomac ${wide ? '' : 'slim'}`} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); onMac({ x: r.left + r.width / 2, y: r.top + r.height * 0.75 }); }}><span>{L({ tr: 'Melis’in bilgisayarı', en: 'Melis’s computer', es: 'El ordenador de Melis' })}</span></button>

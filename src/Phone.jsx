@@ -1,4 +1,5 @@
 // Telefon görünümü: bilgisayarda Lokum eşyaları iter, telefonda kendisi düşer. Kaydırdıkça kat kat iner, her kat bir iş.
+import Radio from './Radio.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, RM, useL } from './lib.js';
 import { ME, QUICK } from './data.js';
@@ -19,7 +20,7 @@ const clamp = gsap.utils.clamp(0, 1), ease = (p) => p * p * (3 - 2 * p), mix = (
 // Yığındaki yerler: yatay %, alttan px, açı
 const HEAP = [[2, 0, -14], [20, -4, 22], [39, 2, -8], [58, -2, 16], [76, 0, -24], [10, 46, 34], [29, 50, -30], [48, 48, 12], [67, 44, -18], [84, 30, 40], [19, 96, -10], [38, 100, 26], [57, 94, -34], [-6, 34, 18], [30, 138, 8], [47, 140, -16]];
 
-export default function Phone({ inert, status, here, langs, onPage, onScene, onNote, onDiary, onMac }) {
+export default function Phone({ radio, inert, status, here, langs, onPage, onScene, onNote, onDiary, onMac }) {
   const L = useL(), root = useRef(), cat = useRef(), pill = useRef(), busy = useRef(false), still = useRef(inert), [say, setSay] = useState(null), [lift, setLift] = useState(false), sayT = useRef();
   still.current = inert || lift;
   const work = ITEMS.filter(isProject), all = [...work, ...ITEMS.filter((i) => !isProject(i))], N = all.length;
@@ -83,6 +84,7 @@ export default function Phone({ inert, status, here, langs, onPage, onScene, onN
           <p className="tnote">{L(NOTE)}</p>
           <div className="tdesk"><span>{L(T('Kaydır, düşelim', 'Scroll and we fall', 'Desliza y caemos'))}</span></div>
         </header>
+        {radio && <Radio radio={radio} className="tradio" />}
         {all.map((it, i) => (
           <section key={it.id} className={`tfloor ${i % 2 ? 'odd' : ''}`} style={{ '--bg': it.bg, '--fg': it.fg }}>
             <div className="tslab" aria-hidden="true"><b /><b />{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} />)}</div>

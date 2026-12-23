@@ -55,6 +55,8 @@ export default function admin() {
         } catch (e) { server.config.logger.error(String(e?.stack || e)); res.statusCode = 500; res.end('{"error":"server"}'); }
       });
       serve('/api/admin', (q, ip, local) => handle(q, { store, creds, ip, setup: local ? setup : null }));
+      // Radyo canlı sitede bağlanır; burada onun herkese açık yanıtı gösterilir.
+      server.middlewares.use('/api/radio', async (req, res) => { let b = '{"on":false}'; if (!/do=/.test(req.originalUrl)) try { b = await (await fetch('https://interaktif-portfolyom.vercel.app/api/radio', { signal: AbortSignal.timeout(5000) })).text(); JSON.parse(b); } catch { b = '{"on":false}'; } else { res.statusCode = 503; b = '{"error":"closed"}'; } res.setHeader('content-type', 'application/json'); res.end(b); });
       serve('/api/notes', (q, ip) => handleNotes(q, { notes, creds, ip }));
     },
   };
