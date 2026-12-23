@@ -57,9 +57,7 @@ export default function App() {
   useEffect(() => { loadNotes(); }, []);
   useEffect(() => { const f = () => refresh((x) => x + 1); addEventListener('gunluk', f); return () => removeEventListener('gunluk', f); }, []);
   const closeNote = () => setNote(null), [quick, setQuick] = useState(false);
-  const radio = useRadio(), [back, setBack] = useState(null);
-  // Spotify izninden dönünce Melis'in bilgisayarı radyo penceresiyle açılır.
-  useEffect(() => { const r = new URLSearchParams(location.search).get('radyo'); if (!r) return; history.replaceState(null, '', location.pathname); setBack(r); setMac({ x: innerWidth / 2, y: innerHeight / 2 }); }, []);
+  const radio = useRadio();
   const state = useStatus(), { where, real, note: said } = whereNow(state, time), [diary, setDiary] = useState(null);
   const weather = useWeather(), hava = weather?.kind;
   useEffect(() => { setRain(hava === 'rain' || hava === 'storm'); }, [hava]);
@@ -103,7 +101,7 @@ export default function App() {
       {open && <Scene key={open.id} item={ITEMS.find((i) => i.id === open.id)} origin={open.origin} left={total - n} snd={phone ? null : sndBtn} phone={phone} onClose={phone ? () => setOpen(null) : close} onReport={() => { setOpen(null); setReport(true); }} />}
       {diary && <Diary from={diary} onClose={() => setDiary(null)} />}
       {note && !open && !report && !quick && !ending && !mac && <Notes list={notes} from={note} onClose={closeNote} />}
-      {mac && <Mac radyo={back} onDiary={() => { setMac(null); setDiary({ x: innerWidth / 2 }); }} onBoard={() => { setMac(null); world.current?.board(); }} origin={mac} time={time.text} onClose={() => { setMac(null); setBack(null); }} onChange={() => { refresh((x) => x + 1); loadNotes(); }} onShow={(id) => { setMac(null); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
+      {mac && <Mac onDiary={() => { setMac(null); setDiary({ x: innerWidth / 2 }); }} onBoard={() => { setMac(null); world.current?.board(); }} origin={mac} time={time.text} onClose={() => setMac(null)} onChange={() => { refresh((x) => x + 1); loadNotes(); }} onShow={(id) => { setMac(null); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
       {quick && <Quick onClose={() => setQuick(false)} onReport={() => { setQuick(false); setReport(true); }} />}
       {report && <Report fallen={fallen} onClose={() => setReport(false)} onOpen={(id) => { setReport(false); setOpen({ id, origin: { x: innerWidth / 2, y: innerHeight / 2 } }); }} />}
       {ending && <Ending onReport={() => { setEnding(false); setReport(true); }} onTidy={() => { setEnding(false); setEnded(false); setFallen([]); world.current?.tidy(); }} />}

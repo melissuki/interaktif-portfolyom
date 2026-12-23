@@ -54,10 +54,10 @@ const frame = (url) => new Promise((ok) => {
   v.src = url;
 });
 
-export default function Mac({ radyo, origin, time, onClose, onChange, onShow, onBoard, onDiary }) {
+export default function Mac({ origin, time, onClose, onChange, onShow, onBoard, onDiary }) {
   const L = useL(), root = useRef(), busy = useRef(false);
   const [ses, setSes] = useState(null), [user, setUser] = useState(null), [data, setData] = useState(null), [err, setErr] = useState(null);
-  const [file, setFile] = useState(radyo ? 'radio' : null), [notes, setNotes] = useState([]), dirty = useRef(false), flash = useRef(null), [ask, setAsk] = useState(null), shas = useRef({}), [local, setLocal] = useState({});
+  const [file, setFile] = useState(null), [notes, setNotes] = useState([]), dirty = useRef(false), flash = useRef(null), [ask, setAsk] = useState(null), shas = useRef({}), [local, setLocal] = useState({});
 
   useGSAP(() => { if (!RM) gsap.from('.mb', { x: origin.x - innerWidth / 2, y: origin.y - innerHeight / 2, scale: 0.12, duration: 0.6, ease: 'power3.inOut', clearProps: 'all' }); if (!RM) gsap.from(root.current, { backgroundColor: 'rgba(20,8,16,0)', duration: 0.5 }); }, { scope: root });
   const enter = async (u) => { setErr(null); setUser(u); setSes((x) => ({ ...x, configured: true, canSetup: false })); if (!data) { const c = await api('content'); applyCustom(c); setData(c); onChange(); } loadNotes(); };
@@ -109,7 +109,7 @@ export default function Mac({ radyo, origin, time, onClose, onChange, onShow, on
                 {ITEMS.map((it) => <li key={it.id}><button aria-pressed={file === it.id} onClick={() => openFile(it.id)}><span className="doc" style={{ '--c': it.bg }}>{artOf(it)}</span><span>{L(it.added ? it.name : it.about)}</span>{(it.added || data.items[it.id]) && <i title={L(T('Senin eklediklerin var', 'Has your additions', 'Tiene cambios tuyos'))} />}</button></li>)}
                 <li><button aria-pressed={file === 'new'} onClick={() => openFile('new')}><span className="doc plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span><span>{L(T('Yeni eşya', 'New item', 'Objeto nuevo'))}</span></button></li>
               </ul>
-              {file === 'state' ? <StatusWin fail={fail} onClose={() => setFile(null)} /> : file === 'radio' ? <RadioWin back={radyo} fail={fail} onClose={() => setFile(null)} /> : file === 'diary' ? <DiaryWin {...{ data, dirty, save, post, upload, src, fail, guard }} live={ses.live} onSee={onDiary} onClose={() => setFile(null)} /> : file === 'notes' ? <Inbox notes={notes} reload={() => { onChange(); return loadNotes(); }} fail={fail} onBoard={onBoard} onClose={() => setFile(null)} /> : file ? <Editor key={file} id={file} data={data} live={ses.live} {...{ dirty, flash, save, upload, src, fail, onShow }} onSaved={(id) => { setErr(null); setFile(id); }} onClose={() => guard(() => setFile(null))} />
+              {file === 'state' ? <StatusWin fail={fail} onClose={() => setFile(null)} /> : file === 'radio' ? <RadioWin fail={fail} onClose={() => setFile(null)} /> : file === 'diary' ? <DiaryWin {...{ data, dirty, save, post, upload, src, fail, guard }} live={ses.live} onSee={onDiary} onClose={() => setFile(null)} /> : file === 'notes' ? <Inbox notes={notes} reload={() => { onChange(); return loadNotes(); }} fail={fail} onBoard={onBoard} onClose={() => setFile(null)} /> : file ? <Editor key={file} id={file} data={data} live={ses.live} {...{ dirty, flash, save, upload, src, fail, onShow }} onSaved={(id) => { setErr(null); setFile(id); }} onClose={() => guard(() => setFile(null))} />
                 : <p className="tip">{L(T('Bir dosyaya bas: yazısını değiştir, bilgi, bağlantı ya da görsel ekle. Yeni eşya masanın sonuna konur.', 'Open a file to change its text or add details, links and pictures. New items go to the end of the desk.', 'Abre un archivo para cambiar el texto o añadir datos, enlaces e imágenes. Los objetos nuevos van al final de la mesa.'))}</p>}
               {err && user && <p className="mberr" role="alert">{L(ERR[err])}<button onClick={() => setErr(null)}>{L(T('Tamam', 'OK', 'Vale'))}</button></p>}
             </div>

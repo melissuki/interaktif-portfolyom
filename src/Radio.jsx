@@ -1,10 +1,10 @@
-// Melis'in radyosu: Spotify'da o an çalan şarkı. Bağlantı yoksa radyo hiç görünmez.
+// Melis'in radyosu: Spotify'da o an çalan şarkı. Haberi Melis'in Mac'i gönderir (server/radio.js). Yayın yoksa radyo hiç görünmez.
 import { useEffect, useState } from 'react';
 import { useL } from './lib.js';
 const T = (tr, en, es) => ({ tr, en, es });
 export async function radioApi(act, post) {
   let r, d = null; try { r = await fetch(`./api/radio${act ? `?do=${act}` : ''}`, post ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-lokum': '1' }, body: '{}' } : undefined); d = await r.json(); } catch { /* d boş kalır */ }
-  if (!d || !r.ok) throw { code: d?.error || 'server', site: d?.site };
+  if (!d || !r.ok) throw { code: d?.error || 'server' };
   return d;
 }
 // Sayfa açıkken 10 saniyede bir, şarkı biterken de hemen sorar. Radyo kapalıysa 5 dakikada bir.
