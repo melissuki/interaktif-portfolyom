@@ -8,5 +8,199 @@
       }
     }
   },
-  "added": []
+  "added": [],
+  "posts": [
+    {
+      "id": "g-finaller",
+      "at": "2026-12-24",
+      "title": {
+        "tr": "Finaller haftası, beş proje",
+        "en": "Finals week, five projects",
+        "es": "Semana de finales, cinco proyectos"
+      },
+      "text": {
+        "tr": "Finaller devam ediyor ama aralarda boş durmadım. Her gün biraz kod yazdım ve gerçekten işe yarayan şeyler yapmaya çalıştım: bir fatura denetleyici, birlikte ders çalışma odası, okulumun kampüsünden bir oyun, tarayıcıda bir robotik atölyesi ve Balat’ta geçen bir korku oyunu. Hepsi kendi GitHub reposunda, dallar ve PR’larla ilerliyor. Her birinin konu anlatımını da yazdım, mülakatlara böyle hazırlanıyorum.",
+        "en": "Finals are still going, but I did not sit still in between. I wrote a bit of code every day and tried to make things that are actually useful: an invoice checker, a co-studying room, a game of my university campus, a robotics workshop in the browser and a horror game set in Balat. Each one lives in its own GitHub repo and moves forward with branches and pull requests. I also wrote a study guide for each, which is how I am preparing for interviews.",
+        "es": "Los exámenes finales siguen, pero no me quedé quieta entre uno y otro. Escribí un poco de código cada día e intenté hacer cosas realmente útiles: un revisor de facturas, una sala para estudiar juntos, un juego del campus de mi universidad, un taller de robótica en el navegador y un juego de terror ambientado en Balat. Cada uno tiene su repositorio en GitHub y avanza con ramas y pull requests. También escribí una guía de estudio para cada uno; así me preparo para las entrevistas."
+      }
+    },
+    {
+      "id": "g-fatura",
+      "at": "2026-12-24",
+      "to": "fatura",
+      "title": {
+        "tr": "Fatura Denetçi",
+        "en": "Fatura Denetçi",
+        "es": "Fatura Denetçi"
+      },
+      "text": {
+        "tr": "Muhasebede yüzlerce e-faturanın vergi numarası, KDV’si ve toplamı hâlâ çoğu zaman elle kontrol ediliyor. Fatura Denetçi’yi bunun için yaptım: XML ya da ZIP dosyalarını sürükleyip bırakıyorsun, birkaç saniyede hangi faturada ne yanlış olduğunu görüyorsun ve sonucu Excel olarak indiriyorsun. Dosyalar tarayıcıdan hiç çıkmıyor. 10.000 hatalı örnek faturayla ölçtüm, hepsini yakaladı.",
+        "en": "In accounting, the tax IDs, VAT and totals of hundreds of e-invoices are still mostly checked by hand. I built Fatura Denetçi for that: drop in the XML or ZIP files, see within seconds which invoice has what problem, and download the result as Excel. The files never leave the browser. I measured it on 10,000 faulty sample invoices and it caught every error.",
+        "es": "En contabilidad, los números fiscales, el IVA y los totales de cientos de facturas electrónicas todavía se revisan casi siempre a mano. Hice Fatura Denetçi para eso: sueltas los archivos XML o ZIP, ves en segundos qué factura tiene qué problema y descargas el resultado en Excel. Los archivos no salen del navegador. Lo medí con 10.000 facturas de prueba con errores y los detectó todos."
+      },
+      "photos": [
+        {
+          "src": "content/foto/fatura-demo.mp4",
+          "poster": "content/foto/fatura-demo.jpg",
+          "cap": {
+            "tr": "28 saniyede Fatura Denetçi",
+            "en": "Fatura Denetçi in 28 seconds",
+            "es": "Fatura Denetçi en 28 segundos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-hamster",
+      "at": "2026-12-24",
+      "to": "hamster",
+      "title": {
+        "tr": "Hamster Odası",
+        "en": "Hamster Room",
+        "es": "La habitación del hámster"
+      },
+      "text": {
+        "tr": "Birlikte ders çalışma uygulamalarının yorumlarını okudum, insanlar hep aynı şeylerden şikâyet ediyordu: telefon kilitlenince emek kayboluyor, arkadaş eklenemiyor, mola verilemiyor. Hamster Odası’nı bu eksiklere göre kurdum. Herkesin kendi hamsteri var, aynı odada çalışıyorsunuz, odaklanınca hamster gözlerini kapatıyor. Bugün odaları izometrik olarak baştan çizdim.",
+        "en": "I read the reviews of co-studying apps and people kept complaining about the same things: progress lost when the phone locks, no way to add friends, no breaks. I built Hamster Room around those gaps. Everyone has their own hamster, you work in the same room, and when you focus your hamster closes its eyes. Today I redrew the rooms in isometric style.",
+        "es": "Leí las reseñas de las apps para estudiar juntos y la gente se quejaba siempre de lo mismo: el progreso se pierde al bloquear el móvil, no se pueden añadir amigos, no hay descansos. Construí La habitación del hámster a partir de esas carencias. Cada uno tiene su hámster, trabajáis en la misma sala y, al concentrarte, tu hámster cierra los ojos. Hoy redibujé las salas en estilo isométrico."
+      },
+      "photos": [
+        {
+          "src": "content/foto/hamster-tanitim.mp4",
+          "poster": "content/foto/hamster-tanitim.jpg",
+          "cap": {
+            "tr": "Kısa tanıtım",
+            "en": "Short promo",
+            "es": "Vídeo corto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-nishtown",
+      "at": "2026-12-24",
+      "to": "nishtown",
+      "title": {
+        "tr": "NishTown: okulum bir oyun oldu",
+        "en": "NishTown: my university became a game",
+        "es": "NishTown: mi universidad se volvió un juego"
+      },
+      "text": {
+        "tr": "Okulumun Maslak 1453’teki NeoTech Kampüsü’nü arkadaşlarımla gezebileceğimiz bir oyuna çevirdim. İlk hali okula hiç benzemedi, bunu kendim de gördüm. Okulun fotoğraflarını tek tek açıp fuayeyi, Food Court’u ve kütüphaneyi baştan kurdum, sonra birinci şahıs 3B’ye geçtim. Bugün hesap açma, arkadaş ekleme ve zıplama da geldi; şimdi arkadaşlarımla deniyoruz.",
+        "en": "I turned my university’s NeoTech Campus in Maslak 1453 into a game I can explore with my friends. The first version looked nothing like the campus, and I could see it too. I went through the university’s photos one by one, rebuilt the atrium, the Food Court and the library, and then moved to first-person 3D. Today accounts, friends and jumping arrived; now we are trying it together.",
+        "es": "Convertí el campus NeoTech de mi universidad, en Maslak 1453, en un juego para recorrer con mis amigos. La primera versión no se parecía en nada al campus, y yo también lo veía. Revisé las fotos de la universidad una por una, reconstruí el atrio, el Food Court y la biblioteca, y luego pasé al 3D en primera persona. Hoy llegaron las cuentas, los amigos y el salto; ahora lo estamos probando juntos."
+      },
+      "photos": [
+        {
+          "src": "content/foto/nishtown-tanitim.mp4",
+          "poster": "content/foto/nishtown-tanitim.jpg",
+          "cap": {
+            "tr": "Kampüste kısa bir tur",
+            "en": "A short tour of the campus",
+            "es": "Un breve recorrido por el campus"
+          }
+        },
+        {
+          "src": "content/foto/nishtown-ilk-hali.jpg",
+          "cap": {
+            "tr": "İlk hali: okula hiç benzemiyordu",
+            "en": "The first version: nothing like the campus",
+            "es": "La primera versión: nada que ver con el campus"
+          }
+        },
+        {
+          "src": "content/foto/nishtown-pizzaci.jpg",
+          "cap": {
+            "tr": "Şimdi: pizzacının içi",
+            "en": "Now: inside the pizza shop",
+            "es": "Ahora: dentro de la pizzería"
+          }
+        },
+        {
+          "src": "content/foto/nishtown-hesap.jpg",
+          "cap": {
+            "tr": "Hesap açma ekranı",
+            "en": "The sign-up screen",
+            "es": "La pantalla de registro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-atolye",
+      "at": "2026-12-24",
+      "to": "atolye",
+      "title": {
+        "tr": "Sanal Atölye",
+        "en": "Virtual Workshop",
+        "es": "Taller Virtual"
+      },
+      "text": {
+        "tr": "Teknoloji atölyelerinde dersler setlerle yapılıyor ve seti olmayan öğrenci izleyici kalıyor. Sanal Atölye’yi bunun için yaptım: tarayıcıda devre kuruluyor, kod yazılıyor, robot araba sürülüyor ve drone uçuruluyor. En sevdiğim kısım devre çözücü; LED’i dirençsiz bağlayınca gerçekten yanıyor. Hesap istemiyor, eski bilgisayarda da çalışıyor.",
+        "en": "In technology workshops, lessons use kits, and a student without one ends up just watching. I built Sanal Atölye for that: build circuits, write code, drive a robot car and fly a drone, all in the browser. My favourite part is the circuit solver; connect an LED without a resistor and it really burns out. No account needed, and it runs on old computers too.",
+        "es": "En los talleres de tecnología las clases se hacen con kits, y quien no tiene uno se queda mirando. Hice Sanal Atölye para eso: montas circuitos, escribes código, conduces un coche robot y vuelas un dron, todo en el navegador. Mi parte favorita es el solucionador de circuitos: si conectas un LED sin resistencia, se quema de verdad. No pide cuenta y funciona en ordenadores viejos."
+      },
+      "photos": [
+        {
+          "src": "content/foto/atolye-tanitim.mp4",
+          "poster": "content/foto/atolye-tanitim.jpg",
+          "cap": {
+            "tr": "Atölyeyi gezelim",
+            "en": "A walk through the workshop",
+            "es": "Un paseo por el taller"
+          }
+        },
+        {
+          "src": "content/foto/atolye-dersler.jpg",
+          "cap": {
+            "tr": "Adım adım dersler",
+            "en": "Step-by-step lessons",
+            "es": "Lecciones paso a paso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-fener",
+      "at": "2026-12-24",
+      "to": "fener",
+      "title": {
+        "tr": "Sis Bekçisi",
+        "en": "The Fog Watchman",
+        "es": "El Vigilante de la Niebla"
+      },
+      "text": {
+        "tr": "Bir korku oyunu yapmak istedim ve Balat’ta geçsin dedim. Sokakları elle çizmek yerine OpenStreetMap verisinden ürettim, yani oyundaki her bina gerçek yerinde duruyor. Bekçi o sokaklarda yol bulup seni arıyor. Oyunda tek bir resim ya da ses dosyası yok; rüzgârdan vapur düdüğüne kadar her şey kodla üretiliyor. Kulaklıkla, ışıklar kapalıyken oyna.",
+        "en": "I wanted to make a horror game and set it in Balat. Instead of drawing the streets by hand, I generated them from OpenStreetMap data, so every building in the game stands where it really is. The watchman finds his way along those streets to hunt you. There is not a single image or sound file; everything from the wind to the ferry horn is made in code. Play it with headphones and the lights off.",
+        "es": "Quería hacer un juego de terror y que pasara en Balat. En lugar de dibujar las calles a mano, las generé con datos de OpenStreetMap, así que cada edificio está donde está en la realidad. El vigilante recorre esas calles para encontrarte. No hay ni un archivo de imagen o sonido; todo, del viento a la sirena del ferri, se genera con código. Juega con auriculares y la luz apagada."
+      },
+      "photos": [
+        {
+          "src": "content/foto/fener-tanitim.mp4",
+          "poster": "content/foto/fener-tanitim.jpg",
+          "cap": {
+            "tr": "Tanıtım videosu",
+            "en": "Trailer",
+            "es": "Tráiler"
+          }
+        },
+        {
+          "src": "content/foto/fener-telefon.jpg",
+          "cap": {
+            "tr": "Babaanneden gelen sesli mesaj",
+            "en": "The voice message from grandma",
+            "es": "El mensaje de voz de la abuela"
+          }
+        },
+        {
+          "src": "content/foto/fener-defter.jpg",
+          "cap": {
+            "tr": "Bekçinin defterinden kopan sayfa",
+            "en": "A page torn from the watchman’s notebook",
+            "es": "Una página arrancada del cuaderno del vigilante"
+          }
+        }
+      ]
+    }
+  ]
 }
