@@ -310,7 +310,7 @@ export const ES = {
   "1 ball, 1 hamster, focus unbroken": "1 bola, 1 hámster, concentración intacta",
   "CRUNCH!": "¡CRAC!",
   "It is the currency in the game. I spent it.": "Es la moneda del juego. Me la gasté.",
-  "I turned my university’s NeoTech Campus in Maslak 1453 into a multiplayer game you explore with friends. Walk the atrium, the Food Court, the library and the classrooms in first-person 3D, step into the food shops, chat and jump. I built the rooms from the university’s own photos.": "Convertí el campus NeoTech de mi universidad, en Maslak 1453, en un juego multijugador para recorrer con amigos. Paseas en 3D en primera persona por el atrio, el Food Court, la biblioteca y las aulas, entras en los locales de comida, charlas y saltas. Construí los espacios a partir de las fotos de la propia universidad.",
+  "I turned my university’s NeoTech Campus in Maslak 1453 into a multiplayer game you explore with friends. In first-person 3D you walk through 33 places: the atrium, the Food Court and its shops, the library, classrooms, the sports hall, the amphitheatre, the radio and TV studio and the labs. You chat with friends and jump. I built the places from the university’s own photos.": "Convertí el campus NeoTech de mi universidad, en Maslak 1453, en un juego multijugador para recorrer con amigos. En 3D en primera persona recorres 33 lugares: el atrio, el Food Court y sus locales, la biblioteca, las aulas, el polideportivo, el anfiteatro, el estudio de radio y televisión y los laboratorios. Charlas con tus amigos y saltas. Construí los espacios a partir de las fotos de la propia universidad.",
   "1 simit, sesame seeds everywhere": "1 simit, sésamo por todas partes",
   "ZAP!": "¡ZAS!",
   "Breadboard": "Placa de pruebas",
