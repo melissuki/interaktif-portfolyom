@@ -249,7 +249,8 @@ export const BASE_ITEMS = [
     text: b('24 Aralık gecesi gerçek Balat ve Fener sokaklarında geçen, tarayıcıda oynanan birinci şahıs bir psikolojik korku oyunu. Şehir OpenStreetMap verisinden üretiliyor. Eski kış inançlarındaki Karakoncolos bina köşelerinden bakıyor, seni sevdiğin birinin sesiyle çağırıyor ve gerçek sokak ağında kovalıyor. Bütün sesler kodla sentezleniyor, görüntü eski bir gece kaydı gibi bozuluyor.',
       'A first-person psychological horror game in the browser, set on the real streets of Balat and Fener on the night of 24 December. The city is generated from OpenStreetMap data. The Karakoncolos from old winter folklore peeks from building corners, calls you in the voice of someone you love and hunts you along the real street network. Every sound is synthesised in code and the picture decays like an old night-time recording.'),
     damage: b('1 fener, zemheri gecesi hâlâ bitmedi', '1 lantern, the coldest night is not over'),
-    tags: ['JavaScript', 'Three.js', 'Web Audio', 'Web Speech', 'OpenStreetMap', 'Vitest'], links: [],
+    tags: ['JavaScript', 'Three.js', 'Web Audio', 'Web Speech', 'OpenStreetMap', 'Vitest'],
+    links: [{ label: b('Oyunu aç', 'Play the game'), url: 'https://sis-bekcisi.vercel.app' }, { label: b('Kodu gör', 'See the code'), url: gh('sis-bekcisi') }],
   },
   {
     id: 'sertifika', w: 170, h: 180, bg: '#d5c3ee', fg: '#2b1746', ac: '#c8203f', boom: b('ÇATIR!', 'SMASH!'),

@@ -68,6 +68,7 @@ export const ES = {
   "A social network for cats. Profiles, a feed, stories, notifications, live messaging and Treat Catcher, a 30-second snack-catching game. Supabase underneath: auth, Postgres, storage and row-level security.": "Una red social para gatos. Perfiles, feed, historias, notificaciones, mensajes en directo y Treat Catcher, un juego de 30 segundos para atrapar chuches. Por debajo, Supabase: autenticación, Postgres, almacenamiento y seguridad por filas.",
   "1 screen, 0 regrets": "1 pantalla, 0 remordimientos",
   "Open the site": "Abrir la web",
+  "Play the game": "Jugar al juego",
   "See the code": "Ver el código",
   "SPLAT!": "¡PLAF!",
   "Pizza box": "Caja de pizza",
