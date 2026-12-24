@@ -77,7 +77,8 @@
       ]
     },
     {
-      "id": "g-nishtown",
+      "id": "g-nishtown3b",
+      "yerine": "g-nishtown",
       "at": "2026-12-24",
       "to": "nishtown",
       "title": {
@@ -86,9 +87,9 @@
         "es": "NishTown: mi universidad se volvió un juego"
       },
       "text": {
-        "tr": "Okulumun Maslak 1453’teki NeoTech Kampüsü’nü arkadaşlarımla gezebileceğimiz bir oyuna çevirdim. Okulun kendi fotoğraflarını tek tek açıp mekanları baştan kurdum ve oyunu birinci şahıs 3B’ye taşıdım. Artık geniş ekranda tam ekran oynanıyor, giriş ekranında karakterim 3B fuayede bekliyor. Kampüste 33 mekan var: spor salonu, amfi, radyo-TV stüdyosu, gastronomi mutfağı, duruşma salonu ve simülatörler de geldi. Hesap açıp arkadaşlarımla birlikte geziyoruz.",
-        "en": "I turned my university’s NeoTech Campus in Maslak 1453 into a game I can explore with my friends. I went through the university’s own photos one by one, rebuilt every place and moved the game to first-person 3D. It now fills a wide screen, and on the login screen my character waits in the 3D atrium. The campus has 33 places: the sports hall, the amphitheatre, the radio and TV studio, the gastronomy kitchen, the moot courtroom and the simulators arrived too. We open accounts and explore it together.",
-        "es": "Convertí el campus NeoTech de mi universidad, en Maslak 1453, en un juego para recorrer con mis amigos. Revisé las fotos de la propia universidad una por una, reconstruí cada lugar y pasé el juego al 3D en primera persona. Ahora ocupa toda la pantalla y, al entrar, mi personaje espera en el atrio en 3D. El campus tiene 33 lugares: también llegaron el polideportivo, el anfiteatro, el estudio de radio y televisión, la cocina de gastronomía, la sala de juicios y los simuladores. Abrimos cuentas y lo recorremos juntos."
+        "tr": "Okulumun Maslak 1453’teki NeoTech Kampüsü’nü arkadaşlarımla gezebileceğimiz bir oyuna çevirdim. Okulun kendi fotoğraflarını tek tek açıp mekanları baştan kurdum ve oyunu birinci şahıs 3B’ye taşıdım. Artık geniş ekranda tam ekran oynanıyor, giriş ekranında karakterim 3B fuayede bekliyor. Kampüste 33 mekan var: spor salonu, amfi, radyo-TV stüdyosu, gastronomi mutfağı, duruşma salonu ve simülatörler de geldi. Hesap açıp arkadaşlarımla birlikte geziyoruz. Arkadaşlarımla oyunumuzu geliştirmeye devam edeceğiz.",
+        "en": "I turned my university’s NeoTech Campus in Maslak 1453 into a game I can explore with my friends. I went through the university’s own photos one by one, rebuilt every place and moved the game to first-person 3D. It now fills a wide screen, and on the login screen my character waits in the 3D atrium. The campus has 33 places: the sports hall, the amphitheatre, the radio and TV studio, the gastronomy kitchen, the moot courtroom and the simulators arrived too. We open accounts and explore it together. My friends and I will keep building our game.",
+        "es": "Convertí el campus NeoTech de mi universidad, en Maslak 1453, en un juego para recorrer con mis amigos. Revisé las fotos de la propia universidad una por una, reconstruí cada lugar y pasé el juego al 3D en primera persona. Ahora ocupa toda la pantalla y, al entrar, mi personaje espera en el atrio en 3D. El campus tiene 33 lugares: también llegaron el polideportivo, el anfiteatro, el estudio de radio y televisión, la cocina de gastronomía, la sala de juicios y los simuladores. Abrimos cuentas y lo recorremos juntos. Seguiremos desarrollando nuestro juego con mis amigos."
       },
       "photos": [
         {

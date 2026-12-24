@@ -41,7 +41,7 @@ export function clean(c) {
   for (const o of (Array.isArray(c?.added) ? c.added : []).slice(0, 40)) if (/^x-[a-z0-9]{4,20}$/.test(o?.id)) out.added.push({ id: o.id, bg: /^#[0-9a-f]{6}$/i.test(o.bg) ? o.bg : '#c8203f', ...fields(o) });
   // Günlük paylaşımları; "to" bağlı olduğu kartın kimliği, boşsa kişisel.
   const posts = (Array.isArray(c?.posts) ? c.posts : []).filter((o) => /^g-[a-z0-9]{4,20}$/.test(o?.id) && /^\d{4}-\d{2}-\d{2}$/.test(o.at) && !Number.isNaN(Date.parse(o.at))).slice(0, 400);
-  if (posts.length) out.posts = posts.map((o) => ({ id: o.id, at: o.at, to: ID.test(o.to) ? o.to : undefined, title: loc(o.title, 160), text: loc(o.text, 6000), photos: fields(o).photos }));
+  if (posts.length) out.posts = posts.map((o) => ({ id: o.id, at: o.at, to: ID.test(o.to) ? o.to : undefined, yerine: /^g-[a-z0-9]{4,20}$/.test(o.yerine) && o.yerine !== o.id ? o.yerine : undefined, title: loc(o.title, 160), text: loc(o.text, 6000), photos: fields(o).photos }));
   return JSON.parse(JSON.stringify(out));
 }
 export const photosOf = (c) => [...Object.values(c.items || {}), ...(c.added || []), ...(c.posts || [])].flatMap((i) => (i.photos || []).flatMap((p) => [p.src, p.poster]).filter(Boolean));
