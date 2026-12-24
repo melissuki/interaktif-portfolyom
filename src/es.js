@@ -316,7 +316,7 @@ export const ES = {
   "Breadboard": "Placa de pruebas",
   "Virtual Workshop": "Taller Virtual",
   "The wires look like tails. Am I allowed to bite?": "Los cables parecen colas. ¿Puedo morder?",
-  "Starter kits in technology workshops are expensive and not every student gets one. Sanal Atölye is a free 3D electronics and robotics lab in the browser: build circuits on a breadboard, write Arduino-style code, make a robot car follow a line and fly a drone. Connect an LED without a resistor and it burns out.": "Los kits de los talleres de tecnología son caros y no todos los alumnos pueden tener uno. Sanal Atölye es un laboratorio gratuito de electrónica y robótica en 3D en el navegador: montas circuitos en una placa de pruebas, escribes código al estilo Arduino, haces que un coche robot siga una línea y vuelas un dron. Si conectas un LED sin resistencia, se quema.",
+  "Learn electronics and robotics by trying things out in the browser, no parts needed. Sanal Atölye is a free 3D electronics and robotics lab in the browser: build circuits on a breadboard, write Arduino-style code, make a robot car follow a line and fly a drone. Connect an LED without a resistor and it burns out.": "Aprende electrónica y robótica probando en el navegador, sin necesidad de piezas. Sanal Atölye es un laboratorio gratuito de electrónica y robótica en 3D en el navegador: montas circuitos en una placa de pruebas, escribes código al estilo Arduino, haces que un coche robot siga una línea y vuelas un dron. Si conectas un LED sin resistencia, se quema.",
   "1 breadboard, 1 LED burnt out": "1 placa de pruebas, 1 LED quemado",
   "CLANG!": "¡CLANG!",
   "Lantern": "Farol",

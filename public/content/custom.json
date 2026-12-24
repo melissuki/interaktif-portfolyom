@@ -95,9 +95,9 @@
           "src": "content/foto/nishtown-tanitim.mp4",
           "poster": "content/foto/nishtown-tanitim.jpg",
           "cap": {
-            "tr": "Kampüste kısa bir tur",
-            "en": "A short tour of the campus",
-            "es": "Un breve recorrido por el campus"
+            "tr": "3B kampüs turu",
+            "en": "A 3D tour of the campus",
+            "es": "Un recorrido en 3D por el campus"
           }
         },
         {
@@ -136,9 +136,9 @@
         "es": "Taller Virtual"
       },
       "text": {
-        "tr": "Teknoloji atölyelerinde dersler setlerle yapılıyor ve seti olmayan öğrenci izleyici kalıyor. Sanal Atölye’yi bunun için yaptım: tarayıcıda devre kuruluyor, kod yazılıyor, robot araba sürülüyor ve drone uçuruluyor. En sevdiğim kısım devre çözücü; LED’i dirençsiz bağlayınca gerçekten yanıyor. Hesap istemiyor, eski bilgisayarda da çalışıyor.",
-        "en": "In technology workshops, lessons use kits, and a student without one ends up just watching. I built Sanal Atölye for that: build circuits, write code, drive a robot car and fly a drone, all in the browser. My favourite part is the circuit solver; connect an LED without a resistor and it really burns out. No account needed, and it runs on old computers too.",
-        "es": "En los talleres de tecnología las clases se hacen con kits, y quien no tiene uno se queda mirando. Hice Sanal Atölye para eso: montas circuitos, escribes código, conduces un coche robot y vuelas un dron, todo en el navegador. Mi parte favorita es el solucionador de circuitos: si conectas un LED sin resistencia, se quema de verdad. No pide cuenta y funciona en ordenadores viejos."
+        "tr": "Elektroniği ve robotiği malzeme olmadan, tarayıcıda deneyerek öğrenmek istedim ve Sanal Atölye’yi yaptım: devre kuruluyor, kod yazılıyor, robot araba sürülüyor ve drone uçuruluyor. En sevdiğim kısım devre çözücü; LED’i dirençsiz bağlayınca gerçekten yanıyor. Hesap istemiyor, eski bilgisayarda da çalışıyor.",
+        "en": "I wanted a way to learn electronics and robotics by trying things out in the browser, with no parts needed, so I built Sanal Atölye: build circuits, write code, drive a robot car and fly a drone, all in the browser. My favourite part is the circuit solver; connect an LED without a resistor and it really burns out. No account needed, and it runs on old computers too.",
+        "es": "Quería aprender electrónica y robótica probando en el navegador, sin necesidad de piezas, así que hice Sanal Atölye: montas circuitos, escribes código, conduces un coche robot y vuelas un dron, todo en el navegador. Mi parte favorita es el solucionador de circuitos: si conectas un LED sin resistencia, se quema de verdad. No pide cuenta y funciona en ordenadores viejos."
       },
       "photos": [
         {
