@@ -162,23 +162,24 @@
       ]
     },
     {
-      "id": "g-fener",
+      "id": "g-zemheri",
+      "yerine": "g-fener",
       "at": "2026-12-24",
       "to": "fener",
       "title": {
-        "tr": "Sis Bekçisi",
-        "en": "The Fog Watchman",
-        "es": "El Vigilante de la Niebla"
+        "tr": "Zemheri",
+        "en": "Zemheri",
+        "es": "Zemheri"
       },
       "text": {
-        "tr": "Bir korku oyunu yapmak istedim ve Balat’ta geçsin dedim. Sokakları elle çizmek yerine OpenStreetMap verisinden ürettim, yani oyundaki her bina gerçek yerinde duruyor. Bekçi o sokaklarda yol bulup seni arıyor. Oyunda tek bir resim ya da ses dosyası yok; rüzgârdan vapur düdüğüne kadar her şey kodla üretiliyor. Kulaklıkla, ışıklar kapalıyken oyna.",
-        "en": "I wanted to make a horror game and set it in Balat. Instead of drawing the streets by hand, I generated them from OpenStreetMap data, so every building in the game stands where it really is. The watchman finds his way along those streets to hunt you. There is not a single image or sound file; everything from the wind to the ferry horn is made in code. Play it with headphones and the lights off.",
-        "es": "Quería hacer un juego de terror y que pasara en Balat. En lugar de dibujar las calles a mano, las generé con datos de OpenStreetMap, así que cada edificio está donde está en la realidad. El vigilante recorre esas calles para encontrarte. No hay ni un archivo de imagen o sonido; todo, del viento a la sirena del ferri, se genera con código. Juega con auriculares y la luz apagada."
+        "tr": "Bir korku oyunu yapmak istedim ve Balat’ta geçsin dedim. Sokakları elle çizmek yerine OpenStreetMap verisinden ürettim, yani oyundaki her bina gerçek yerinde duruyor. Oyunun adı artık Zemheri: 24 Aralık gecesi Defne, babaannesinin satılacak evine aile albümünü almaya geliyor ve sokaklarda eski kış inançlarındaki Karakoncolos dolaşıyor. Seni sevdiğin birinin sesiyle çağırırsa dönme. Oyunda tek bir resim ya da ses dosyası yok; rüzgârdan vapur düdüğüne kadar her şey kodla üretiliyor. Kulaklıkla, ışıklar kapalıyken oyna.",
+        "en": "I wanted to make a horror game and set it in Balat. Instead of drawing the streets by hand, I generated them from OpenStreetMap data, so every building in the game stands where it really is. The game is now called Zemheri: on the night of 24 December, Defne comes to her late grandmother’s house to take the family album before it is sold, and the Karakoncolos from old winter folklore walks the streets. If it calls you in the voice of someone you love, don’t turn around. There is not a single image or sound file; everything from the wind to the ferry horn is made in code. Play it with headphones and the lights off.",
+        "es": "Quería hacer un juego de terror y que pasara en Balat. En lugar de dibujar las calles a mano, las generé con datos de OpenStreetMap, así que cada edificio está donde está en la realidad. Ahora el juego se llama Zemheri: la noche del 24 de diciembre, Defne va a la casa de su difunta abuela a recoger el álbum familiar antes de que la vendan, y por las calles anda el Karakoncolos de las viejas creencias de invierno. Si te llama con la voz de alguien a quien quieres, no te des la vuelta. No hay ni un archivo de imagen o sonido; todo, del viento a la sirena del ferri, se genera con código. Juega con auriculares y la luz apagada."
       },
       "photos": [
         {
-          "src": "content/foto/fener-tanitim.mp4",
-          "poster": "content/foto/fener-tanitim.jpg",
+          "src": "content/foto/zemheri-tanitim.mp4",
+          "poster": "content/foto/zemheri-tanitim.jpg",
           "cap": {
             "tr": "Tanıtım videosu",
             "en": "Trailer",
@@ -186,19 +187,27 @@
           }
         },
         {
-          "src": "content/foto/fener-telefon.jpg",
+          "src": "content/foto/zemheri-pencere.jpg",
           "cap": {
-            "tr": "Babaanneden gelen sesli mesaj",
-            "en": "The voice message from grandma",
-            "es": "El mensaje de voz de la abuela"
+            "tr": "Kapıyı babaannemin sesiyle çalıyor",
+            "en": "It knocks in grandma’s voice",
+            "es": "Llama a la puerta con la voz de la abuela"
           }
         },
         {
-          "src": "content/foto/fener-defter.jpg",
+          "src": "content/foto/zemheri-lamba.jpg",
           "cap": {
-            "tr": "Bekçinin defterinden kopan sayfa",
-            "en": "A page torn from the watchman’s notebook",
-            "es": "Una página arrancada del cuaderno del vigilante"
+            "tr": "Sokak lambasının altında",
+            "en": "Under the street lamp",
+            "es": "Bajo la farola"
+          }
+        },
+        {
+          "src": "content/foto/zemheri-kovalama.jpg",
+          "cap": {
+            "tr": "Kovalarken dört ayak üstüne iniyor",
+            "en": "It drops onto all fours to chase you",
+            "es": "Se pone a cuatro patas para perseguirte"
           }
         }
       ]
