@@ -8,14 +8,15 @@ Klasik bir portfolyo sayfası yapmak istemedim. Kendimi, projelerimi ve evdeki a
 
 ## Neler var?
 
-- **16 eşya:** Her birinde bir projem, deneyimim ya da Erasmus anım var. On beşini Lokum yere itiyor. On altıncısı Şemsettin; ona dokunmuyor, onunla oynuyor.
+- **21 eşya:** Her birinde bir projem, deneyimim ya da Erasmus anım var. Lokum yirmisini yere itiyor. Biri Şemsettin; ona dokunmuyor, onunla oynuyor.
 - **Gerçek saat ve hava:** Oda İstanbul saatine göre aydınlanıp kararıyor. Camlardaki hava, siteye bakan kişinin olduğu yere göre değişiyor.
 - **Melis masada mı?** Durumumu ben ayarlıyorum. Ayarlamazsam site saate göre tahmin ediyor.
 - **Not panosu:** Bana not bırakabilirsin. Onayladıklarımı duvardaki panoya asıyorum.
+- **Finaller haftasının projeleri:** Fatura Denetçi (fatura destesi), Hamster Odası (hamster topu), NishTown (simit), Sanal Atölye (devre tahtası) ve Sis Bekçisi (fener). Kodları şimdilik özel; sayfalarında ekran görüntüleri, videolar ve nasıl yaptığım var.
 - **Günlük:** Atölyeden, projelerden ve hayattan paylaşımlarım çekmecedeki defterde. Sayfaları gerçek kitap gibi dönüyor.
 - **Radyo:** Masadaki radyo, Mac'imdeki Spotify'da o an ne çaldığını gösteriyor. Çalmıyorsa son şarkım duruyor.
 - **Vaktim yok:** Acelesi olan zile basıyor, kısa özet açılıyor.
-- **Telefonda bambaşka:** Küçük ekranda bu kez Lokum'un kendisi düşüyor. Kaydırdıkça 16 katlı bir apartmanda döşemeleri kırarak iniyor, her katta bir işim var. Acelesi olan asansöre biniyor.
+- **Telefonda bambaşka:** Küçük ekranda bu kez Lokum'un kendisi düşüyor. Kaydırdıkça 21 katlı bir apartmanda döşemeleri kırarak iniyor, her katta bir işim var. Acelesi olan asansöre biniyor.
 - **Üç dil:** Türkçe, İngilizce ve İspanyolca.
 
 ## Teknolojiler

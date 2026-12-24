@@ -103,6 +103,48 @@ export const ART = {
       <path d="M58 72h50q0 14-22 14T58 72z" fill={W} /><g fill={W}><rect x="66" y="62" width="8" height="8" /><rect x="76" y="62" width="8" height="8" /><rect x="86" y="62" width="8" height="8" /><rect x="76" y="54" width="8" height="7" /></g><path d="M106 72q10 0 14-8 8 4-2 10z" fill={W} /><rect x="6" y="126" width="220" height="12" fill={K} />
     </svg>
   ),
+  fatura: (
+    <svg viewBox="0 0 180 160">
+      <path d="M20 26l142-12 10 132-142 12z" fill="#d9cdb8" /><path d="M8 18h150v134H8z" fill="#efe5d3" /><rect x="18" y="8" width="152" height="138" rx="3" fill={W} /><path d="M150 8h17q3 0 3 3v132q0 3-3 3h-17z" fill="#000" opacity=".08" /><path d="M18 11q0-3 3-3h146q3 0 3 3v19H18z" fill="#0f6b56" /><path d="M30 19h44" stroke={W} strokeWidth="5" strokeLinecap="round" />
+      <g stroke={K} strokeWidth="4" strokeLinecap="round" opacity=".3"><path d="M32 46h62M32 60h92M32 74h72M32 88h86" /></g><path d="M104 122h50" stroke={K} strokeWidth="6" strokeLinecap="round" /><path d="M138 42l14 14M152 42l-14 14" stroke="#c8203f" strokeWidth="5" strokeLinecap="round" />
+      <g transform="rotate(-14 62 116)"><circle cx="62" cy="116" r="21" fill="none" stroke="#1f9a6b" strokeWidth="5" /><path d="M51 116l8 9 15-17" stroke="#1f9a6b" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
+    </svg>
+  ),
+  hamster: (
+    <svg viewBox="0 0 170 172">
+      <ellipse cx="85" cy="164" rx="58" ry="7" fill="#000" opacity=".18" /><rect x="72" y="4" width="26" height="12" rx="4" fill="#5aa9c8" />
+      <ellipse cx="85" cy="128" rx="42" ry="30" fill="#e9a45c" /><ellipse cx="85" cy="134" rx="25" ry="20" fill="#fff1dc" /><circle cx="61" cy="78" r="12" fill="#e9a45c" /><circle cx="109" cy="78" r="12" fill="#e9a45c" /><circle cx="61" cy="78" r="6" fill="#f7b89a" /><circle cx="109" cy="78" r="6" fill="#f7b89a" />
+      <ellipse cx="85" cy="98" rx="34" ry="28" fill="#e9a45c" /><ellipse cx="85" cy="108" rx="20" ry="13" fill="#fff1dc" /><circle cx="73" cy="95" r="4.5" fill={K} /><circle cx="97" cy="95" r="4.5" fill={K} /><circle cx="74.5" cy="93.5" r="1.5" fill="#fff" /><circle cx="98.5" cy="93.5" r="1.5" fill="#fff" /><circle cx="63" cy="106" r="6" fill="#ff9fb2" opacity=".8" /><circle cx="107" cy="106" r="6" fill="#ff9fb2" opacity=".8" /><path d="M81 104q4 4 8 0" stroke={K} strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path d="M64 150q-6 6 2 8M106 150q6 6-2 8" stroke="#c9813c" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <circle cx="85" cy="90" r="76" fill="#bfe6f5" opacity=".2" /><circle cx="85" cy="90" r="76" fill="none" stroke="#5aa9c8" strokeWidth="5" /><path d="M10 96q75 26 150 0" stroke="#5aa9c8" strokeWidth="4" fill="none" opacity=".7" /><path d="M36 48q20-24 48-28" stroke="#fff" strokeWidth="8" fill="none" strokeLinecap="round" opacity=".85" /><path d="M140 112q-6 20-22 32" stroke="#fff" strokeWidth="5" fill="none" strokeLinecap="round" opacity=".6" />
+    </svg>
+  ),
+  nishtown: (
+    <svg viewBox="0 0 190 136">
+      <path d="M4 76a86 50 0 1 0 172 0a86 50 0 1 0 -172 0zM62 70a28 14 0 1 0 56 0a28 14 0 1 0 -56 0z" fill="#8a4512" fillRule="evenodd" /><path d="M4 66a86 50 0 1 0 172 0a86 50 0 1 0 -172 0zM62 62a28 14 0 1 0 56 0a28 14 0 1 0 -56 0z" fill="#b8631f" fillRule="evenodd" />
+      <path d="M18 48q32-30 92-28 44 2 60 26" stroke="#e08b3c" strokeWidth="10" fill="none" strokeLinecap="round" opacity=".8" />
+      <g fill="#fff1d6">{[[30, 50, 20], [46, 36, -10], [66, 28, 30], [88, 24, 0], [110, 26, -25], [132, 32, 15], [150, 42, -20], [162, 58, 10], [24, 70, -30], [36, 92, 15], [58, 104, -10], [84, 110, 25], [110, 108, -15], [134, 100, 20], [154, 86, -25], [44, 64, 40], [140, 66, -40], [120, 48, 10], [60, 46, -20], [100, 90, 5], [76, 92, -30]].map(([x, y, r]) => <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="4" ry="2" transform={`rotate(${r} ${x} ${y})`} />)}</g>
+      <g transform="translate(136 4) rotate(12)"><path d="M0 0v34" stroke="#3a2a14" strokeWidth="3" /><path d="M1 2h40l-8 9 8 9H1z" fill="#ffd166" /><circle cx="14" cy="11" r="4" fill="#4b3580" /></g>
+    </svg>
+  ),
+  atolye: (
+    <svg viewBox="0 0 220 136">
+      <path d="M10 52h196l10 70H4z" fill="#c9c1b3" /><path d="M14 40h192v74H14z" fill="#f4f1ea" /><path d="M14 40h192v8H14zM14 106h192v8H14z" fill="#e2ddd3" /><path d="M20 44h180M20 110h180" stroke="#c8203f" strokeWidth="2" /><path d="M20 47h180M20 107h180" stroke="#2f57c9" strokeWidth="2" />
+      <g fill="#b5ab99">{Array.from({ length: 48 }, (_, i) => <rect key={i} x={24 + (i % 24) * 7.5} y={i < 24 ? 58 : 86} width="3" height="3" />)}</g><path d="M14 74h192" stroke="#d5cfc3" strokeWidth="4" />
+      <rect x="22" y="56" width="44" height="40" rx="4" fill="#1f3f8f" /><rect x="28" y="62" width="16" height="12" fill="#c9cbd4" /><g fill="#ffd166">{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={28 + i * 7} y="88" width="3" height="5" />)}</g><circle cx="58" cy="64" r="3" fill="#7ef0a0" />
+      <path d="M118 62v-6M132 62v-6" stroke="#8c8c8c" strokeWidth="3" /><path d="M114 58q0-24 11-24t11 24z" fill="#ff4d4d" /><path d="M119 40q3-4 8-3" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".8" /><circle cx="125" cy="34" r="22" fill="#ff4d4d" opacity=".18" />
+      <path d="M150 92h36" stroke="#8c8c8c" strokeWidth="3" /><rect x="156" y="86" width="24" height="12" rx="5" fill="#e3c08a" /><path d="M162 86v12M168 86v12M174 86v12" stroke="#7a3d1b" strokeWidth="2.5" />
+      <path d="M66 66q30-34 52-8" stroke="#ffb02e" strokeWidth="4" fill="none" strokeLinecap="round" /><path d="M66 82q60 30 88 12" stroke="#23856d" strokeWidth="4" fill="none" strokeLinecap="round" /><path d="M132 62q30 10 48 26" stroke={K} strokeWidth="4" fill="none" strokeLinecap="round" />
+    </svg>
+  ),
+  fener: (
+    <svg viewBox="0 0 140 200">
+      <circle cx="70" cy="112" r="64" fill="#ffcf5a" opacity=".16" /><path d="M50 22q0-18 20-18t20 18" stroke="#2b2f36" strokeWidth="7" fill="none" strokeLinecap="round" /><path d="M36 40l14-16h40l14 16z" fill="#2b2f36" /><rect x="30" y="40" width="80" height="10" rx="3" fill="#3c424c" />
+      <rect x="38" y="50" width="64" height="104" fill="#ffe6a3" opacity=".55" /><path d="M54 128q-6-34 16-58 22 24 16 58z" fill="#ffcf5a" /><path d="M62 128q-2-20 8-34 10 14 8 34z" fill="#fff3c4" />
+      <path d="M38 50v104M102 50v104M70 50v12M70 140v14" stroke="#2b2f36" strokeWidth="6" /><path d="M38 102h64" stroke="#2b2f36" strokeWidth="3" opacity=".4" /><path d="M44 58l10 0" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".7" />
+      <path d="M28 154h84l8 14H20z" fill="#2b2f36" /><rect x="16" y="168" width="108" height="12" rx="3" fill="#3c424c" /><path d="M0 194q35-14 70 0t70 0" stroke="#d9dee5" strokeWidth="8" fill="none" strokeLinecap="round" opacity=".5" />
+    </svg>
+  ),
 };
 
 // Bilgisayardan eklenen eşyalar masada çerçeveli bir fotoğraf olarak durur.

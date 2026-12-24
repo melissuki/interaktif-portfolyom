@@ -5,6 +5,7 @@ import { POSTS } from './content.js';
 import { CatFace, ART, artOf, Semsettin } from './art.jsx';
 import { Photos } from './Photos.jsx';
 import { Postcard } from './Page.jsx';
+import { MEDIA } from './pages.js';
 import { play } from './sound.js';
 import lokum from './assets/lokum.jpg';
 
@@ -391,6 +392,9 @@ function Sertifika({ item }) {
 }
 
 /* ---------- Bilgisayardan eklenen eşyalar: fotoğraf yığını ---------- */
-export const Album = ({ item }) => (item.photos ? <Photos photos={item.photos} big /> : <div className="solo">{artOf(item)}</div>);
+export const Album = ({ item }) => {
+  const photos = item.photos || (MEDIA[item.id]?.length ? MEDIA[item.id] : null);
+  return photos ? <Photos photos={photos} big /> : <div className="solo">{artOf(item)}</div>;
+};
 
 export const TOYS = { evrak: Evrak, papagan: Papagan, megafon: Megafon, sertifika: Sertifika, fincan: Fal, kitaplar: Kitaplar, telefon: Telefon, pizza: Pizza, bavul: Bavul, canta: Canta, kavanoz: Kavanoz, koli: Koli, konsol: Konsol, bilgisayar: Bilgisayar, anahtar: Anahtar, konteyner: Konteyner };
