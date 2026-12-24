@@ -320,10 +320,9 @@ export const ES = {
   "1 breadboard, 1 LED burnt out": "1 placa de pruebas, 1 LED quemado",
   "CLANG!": "¡CLANG!",
   "Lantern": "Farol",
-  "The Fog Watchman": "El Vigilante de la Niebla",
-  "The watchman’s lantern. Lights out, so he cannot count me.": "El farol del vigilante. Que se apague, así no me cuenta.",
-  "A first-person horror game in the browser, set on the real streets of Balat and Fener. The city is generated from OpenStreetMap data and the watchman hunts you along the real street network. Every sound is synthesised in code and the picture decays like an old video tape.": "Un juego de terror en primera persona para el navegador, ambientado en las calles reales de Balat y Fener. La ciudad se genera a partir de datos de OpenStreetMap y el vigilante te busca por la red real de calles. Todos los sonidos se sintetizan con código y la imagen se degrada como una vieja cinta de vídeo.",
-  "1 lantern, the fog has not lifted": "1 farol, la niebla no se ha ido",
+  "I switched my lantern off so the Karakoncolos cannot see me.": "Apagué mi farol para que el Karakoncolos no me vea.",
+  "A first-person psychological horror game in the browser, set on the real streets of Balat and Fener on the night of 24 December. The city is generated from OpenStreetMap data. The Karakoncolos from old winter folklore peeks from building corners, calls you in the voice of someone you love and hunts you along the real street network. Every sound is synthesised in code and the picture decays like an old night-time recording.": "Un juego de terror psicológico en primera persona para el navegador, ambientado en las calles reales de Balat y Fener la noche del 24 de diciembre. La ciudad se genera a partir de datos de OpenStreetMap. El Karakoncolos de las viejas creencias de invierno se asoma por las esquinas, te llama con la voz de alguien a quien quieres y te persigue por la red real de calles. Todos los sonidos se sintetizan con código y la imagen se degrada como una vieja grabación nocturna.",
+  "1 lantern, the coldest night is not over": "1 farol, la noche más fría aún no termina",
   "Fatura Denetçi": "Fatura Denetçi",
   "Simit": "Simit",
   "NishTown": "NishTown"
